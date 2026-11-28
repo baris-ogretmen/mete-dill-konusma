@@ -7792,11 +7792,12 @@ function worksSummary(list) {
 }
 
 /* ================== v5: SÜRÜM BİLGİSİ ================== */
-const APP_VER = "23.0",
+const APP_VER = "24.0",
   APP_DATE = "28 Kasım 2026",
-  APP_LINES = 20276,
-  APP_KB = 1412;
+  APP_LINES = 20343,
+  APP_KB = 1423;
 const CHANGELOG = [
+  ["24.0","28 Kasım 2026","Matematik ön hazırlık: eşle → say-eşle (rakamı nesne sayısı kadar) → rakam kadar boya → çok/az → eşit; toplama sonra RESİMLE (rakamsız); 36 haftalık yıllık plan (1. ay hazır); her pakette en az 5 okuma-yazma sayfası; robotik oklar Tale-Bot renkleri: İLERİ (yukarı) yeşil, GERİ (aşağı) kırmızı, SOL sarı, SAĞ mavi"],
   ["23.0","28 Kasım 2026","Haftalık Paket Stüdyosu: Boyama → Robotik (okların üzerinden geç) → Matematik → Satranç (kalenin üzerinden geç) → Basara 2 okuma-yazma → Dil-konuşma; Mete ve Veli paketi ayrı, sayfa sayfa aç/kapat, değiştir, sırala, sil, ekle; veli mektubu + not; Söyle Bakalım (tahtada ses çalışması); bütün yazı ANETİL/MEB dik temel harfe uygun (doğru küçük a)"],
   ["22.0","22 Kasım 2026","Basara 2. kitap tamamı üzerinden geçmeli: 21 dersin (R K Ç T S · M Ş N D Z · Y L B G C · P H V F Ğ J) kitaptaki bütün hece, kelime ve cümleleri kitap sırasıyla noktalı yazı; grup grup ve tamamı yazdır/PDF; YAZALIM düğmesi 2. kitabı açar, 1. kitap aynen duruyor"],
   ["21.0","22 Kasım 2026","Basara kitabının tamamı üzerinden geçmeli: kitaptaki her sayfanın hece, kelime ve cümleleri kitap sırasıyla 4 çizgili noktalı yazıya çevrildi (ders ders, 10–25 ve 1–9 toplu baskı); R sesi özel paketi; tahtada sayfa sayfa açma"],
@@ -20110,20 +20111,21 @@ function hpDash(g,f){g.save();g.setLineDash([3,11]);g.lineCap='round';g.lineWidt
 function hpDot(g,x,y){g.save();g.fillStyle='#22c55e';g.beginPath();g.arc(x,y,10,0,7);g.fill();g.restore()}
 /* ok çizimi: (x,y) merkez, yön 0 sağ 1 aşağı 2 sol 3 yukarı */
 function hpArrowPath(g,x,y,s,dir){g.save();g.translate(x,y);g.rotate(dir*Math.PI/2);g.beginPath();g.moveTo(-s*.5,-s*.14);g.lineTo(s*.12,-s*.14);g.lineTo(s*.12,-s*.34);g.lineTo(s*.5,0);g.lineTo(s*.12,s*.34);g.lineTo(s*.12,s*.14);g.lineTo(-s*.5,s*.14);g.closePath();g.restore()}
-const HP_DIR=[['sağa','kırmızı','#ef4444'],['aşağı','sarı','#eab308'],['sola','mavi','#3b82f6'],['yukarı','yeşil','#22c55e']];
-function hpOk(seed){const r=hpRng(seed),mode=seed%2;const P=hpFrame('#0891b2','🤖 ROBOTİK KODLAMA',mode?'Robi\'yi evine götür!':'Okların üzerinden geç, sonra boya',mode?'Yoldaki okların üzerinden geç · kod satırını da yaz · yolu boya':'Sağa ok kırmızı · aşağı ok sarı · sola ok mavi · yukarı ok yeşil');const {g,W}=P;
- if(!mode){/* lejant */HP_DIR.forEach(([n,cn,col],i)=>{const x=150+i*300;hpArrowPath(g,x-60,300,70,i);g.fillStyle=col;g.fill();g.fillStyle='#1e293b';g.font=`800 26px ${PRF}`;g.textAlign='left';g.fillText(`${n} → ${cn}`,x-15,300)});
+/* v24: Tale-Bot Pro renkleri · İLERİ (yukarı) yeşil · GERİ (aşağı) kırmızı · SOL sarı · SAĞ mavi */
+const HP_DIR=[['SAĞ','mavi','#2563eb'],['GERİ (aşağı)','kırmızı','#dc2626'],['SOL','sarı','#facc15'],['İLERİ (yukarı)','yeşil','#16a34a']];
+function hpOk(seed){const r=hpRng(seed),mode=seed%2;const P=hpFrame('#0891b2','🤖 ROBOTİK KODLAMA',mode?'Robi\'yi evine götür!':'Okların üzerinden geç, sonra boya',mode?'Yoldaki okların üzerinden geç · kod satırını da yaz · yolu boya':'İLERİ (yukarı) yeşil · GERİ (aşağı) kırmızı · SOL sarı · SAĞ mavi');const {g,W}=P;
+ if(!mode){/* lejant */[3,1,0,2].forEach((i,q)=>{const [n,cn,col]=HP_DIR[i];const x=80+q*275;hpArrowPath(g,x+35,300,62,i);g.fillStyle=col;g.fill();g.strokeStyle='#1e293b';g.lineWidth=2;g.stroke();g.fillStyle='#1e293b';g.font=`800 23px ${PRF}`;g.textAlign='left';g.fillText(n,x+75,290);g.fillStyle='#64748b';g.font=`700 20px ${PRF}`;g.fillText(cn,x+75,316)});
   for(let row=0;row<4;row++){const dir=Math.floor(r()*4);const y=470+row*280;g.fillStyle='#f8fafc';prRR(g,60,y-120,W-120,240,30);g.fill();
-   hpArrowPath(g,190,y,200,dir);g.fillStyle=HP_DIR[dir][2];g.fill();g.strokeStyle='#1e293b';g.lineWidth=4;g.stroke();
+   const vt=dir%2===1;hpArrowPath(g,190,vt?y-14:y,vt?165:200,dir);g.fillStyle=HP_DIR[dir][2];g.fill();g.strokeStyle='#1e293b';g.lineWidth=4;g.stroke();g.fillStyle='#1e293b';g.font=`800 22px ${PRF}`;g.textAlign='center';g.fillText(HP_DIR[dir][0],190,y+108);
    for(let k=0;k<3;k++){const x=470+k*250;hpArrowPath(g,x,y,200,dir);hpDash(g,()=>g.stroke());const sx=x+[-100,0,100,0][dir]*1+([0,2].includes(dir)?0:0),sy=y;hpDot(g,x-Math.cos(dir*Math.PI/2)*95,y-Math.sin(dir*Math.PI/2)*95)}}
   return P.c.toDataURL('image/jpeg',.9)}
  /* mod 1: 5x5 ızgara, Robi → ev, tek doğru yol (sağ/aşağı adımları) */
  const N=5,cs=170,x0=(W-N*cs)/2,y0=300;let path=[[0,0]];let px=0,py=0;while(px<N-1||py<N-1){if(px<N-1&&(py===N-1||r()<.5))px++;else py++;path.push([px,py])}
  for(let i=0;i<N;i++)for(let j=0;j<N;j++){g.fillStyle=(i+j)%2?'#f1f5f9':'#fff';g.fillRect(x0+i*cs,y0+j*cs,cs,cs);g.strokeStyle='#cbd5e1';g.lineWidth=3;g.strokeRect(x0+i*cs,y0+j*cs,cs,cs)}
  g.font=`110px ${HPEF}`;g.textAlign='center';g.textBaseline='middle';g.fillStyle='#000';g.fillText('🤖',x0+cs/2,y0+cs/2);g.fillText('🏠',x0+(N-.5)*cs,y0+(N-.5)*cs);
- const code=[];for(let k=0;k<path.length-1;k++){const [a,b]=path[k],[c2,d2]=path[k+1];const dir=c2>a?0:1;code.push(dir);if(k>0){const x=x0+(a+.5)*cs,y=y0+(b+.5)*cs;hpArrowPath(g,x,y,120,dir);hpDash(g,()=>g.stroke())}}
+ const code=[];for(let k=0;k<path.length-1;k++){const [a,b]=path[k],[c2,d2]=path[k+1];const dir=c2>a?0:1;code.push(dir);if(k>0){const x=x0+(a+.5)*cs,y=y0+(b+.5)*cs;hpArrowPath(g,x,y,120,dir);hpDash(g,()=>g.stroke())}else hpDot(g,x0+cs*.85,y0+cs*.85)}
  const cy=y0+N*cs+90;g.fillStyle='#0f172a';g.font=`800 32px ${PRF}`;g.textAlign='left';g.fillText('Kod satırı:',60,cy);const cw=Math.min(110,(W-300)/code.length);code.forEach((dir,i)=>{const x=280+i*cw+cw/2;g.strokeStyle='#94a3b8';g.lineWidth=3;g.strokeRect(x-cw/2+4,cy-cw/2+4,cw-8,cw-8);hpArrowPath(g,x,cy,cw*.75,dir);hpDash(g,()=>g.stroke())});
- g.fillStyle='#64748b';g.font=`700 24px ${PRF}`;g.textAlign='center';g.fillText(`Robi ${code.length} adımda evine varır · ${code.filter(x=>x===0).length} sağa, ${code.filter(x=>x===1).length} aşağı`,W/2,cy+110);
+ g.fillStyle='#64748b';g.font=`700 24px ${PRF}`;g.textAlign='center';g.fillText(`Robi ${code.length} adımda evine varır · ${code.filter(x=>x===0).length} SAĞ (mavi), ${code.filter(x=>x===1).length} GERİ (aşağı, kırmızı) · okları kendi rengine boya`,W/2,cy+110);
  return P.c.toDataURL('image/jpeg',.9)}
 /* satranç: kale (ve haftaya göre diğer taşlar) — büyük noktalı çizim + tahtada yol */
 function hpRookPath(g,x,y,s){g.beginPath();g.moveTo(x-s*.36,y+s*.5);g.lineTo(x+s*.36,y+s*.5);g.lineTo(x+s*.36,y+s*.38);g.lineTo(x+s*.26,y+s*.32);g.lineTo(x+s*.2,y-s*.18);g.lineTo(x+s*.3,y-s*.28);g.lineTo(x+s*.3,y-s*.5);g.lineTo(x+s*.18,y-s*.5);g.lineTo(x+s*.18,y-s*.4);g.lineTo(x+s*.06,y-s*.4);g.lineTo(x+s*.06,y-s*.5);g.lineTo(x-s*.06,y-s*.5);g.lineTo(x-s*.06,y-s*.4);g.lineTo(x-s*.18,y-s*.4);g.lineTo(x-s*.18,y-s*.5);g.lineTo(x-s*.3,y-s*.5);g.lineTo(x-s*.3,y-s*.28);g.lineTo(x-s*.2,y-s*.18);g.lineTo(x-s*.26,y+s*.32);g.lineTo(x-s*.36,y+s*.38);g.closePath()}
@@ -20155,9 +20157,62 @@ function hpDil(L,seed){const mode=seed%2;const U=k2Up(L);const bank=HP_W[L]||HP_
  const cv=[...HP_V].map(v=>L+v),vc=[...HP_V].map(v=>v+L);[[cv.slice(0,4)],[cv.slice(4)],[vc.slice(0,4)],[vc.slice(4)]].forEach(([arr])=>{izRow(g,60,y,W-120,h,arr.map((t,i)=>({t,m:i===0})),S0);y+=h+30});
  bank.slice(0,3).forEach(([w,e])=>{g.font=`80px ${HPEF}`;g.textAlign='center';g.textBaseline='middle';g.fillStyle='#000';g.fillText(e,110,y+h*.5);izRow(g,170,y,W-230,h,[{t:w,m:1},{t:w}],S0);y+=h+30});
  return P.c.toDataURL('image/jpeg',.9)}
+/* ===== v24 · MATEMATİK ÖN HAZIRLIK → yıllık sıra (Barış'ın kuralı: ① eşle / say-eşle → ② çok-az-eşit → ③ toplama SEMBOLLERLE) ===== */
+const HP_OBJ=['🍎','🍓','⭐','🐟','🚗','🎈','🐱','🌸','🐞','⚽','🍌','🦆'];
+const HP_MTN={esle:'Aynı olanları eşle',sayesle:'Say ve rakamla eşle',boyasay:'Rakam kadar boya',cokaz:'Çok olan / az olan',esit:'Eşit yap',topsembol:'Resimle toplama (rakamsız)',topsembol2:'Resimle toplama · say ve yaz'};
+/* 36 haftalık yıl planı: [tür, en büyük sayı] ×2 (1. sayfa, 2. sayfa) */
+const HP_MATPLAN=[
+ [['esle',3],['sayesle',3]],[['sayesle',3],['boyasay',3]],[['sayesle',5],['boyasay',5]],[['cokaz',3],['esit',3]],          // 1. ay
+ [['cokaz',5],['esit',5]],[['sayesle',5],['cokaz',5]],[['boyasay',5],['esit',5]],[['cokaz',5],['esit',5]],                  // 2. ay
+ [['sayesle',7],['boyasay',7]],[['sayesle',7],['cokaz',7]],[['boyasay',7],['esit',7]],[['cokaz',7],['esit',7]],             // 3. ay
+ [['topsembol',3],['topsembol',3]],[['topsembol',4],['esit',5]],[['topsembol',5],['cokaz',5]],[['topsembol',5],['topsembol',5]], // 4. ay: toplama resimle
+ [['sayesle',10],['boyasay',10]],[['sayesle',10],['cokaz',10]],[['boyasay',10],['esit',10]],[['cokaz',10],['esit',10]],     // 5. ay
+ [['topsembol',6],['topsembol',6]],[['topsembol',7],['cokaz',10]],[['topsembol',8],['esit',10]],[['topsembol',8],['topsembol',8]],
+ [['topsembol2',5],['topsembol2',5]],[['topsembol2',6],['topsembol',6]],[['topsembol2',7],['topsembol2',7]],[['topsembol2',8],['cokaz',10]],
+ [['topsembol2',9],['topsembol2',9]],[['topsembol2',10],['esit',10]],[['topsembol2',10],['topsembol2',10]],[['topsembol2',10],['cokaz',10]],
+ [['topsembol2',10],['topsembol2',10]],[['sayesle',10],['topsembol2',10]],[['topsembol2',10],['esit',10]],[['topsembol2',10],['topsembol2',10]]];
+function hpMatFor(w){return HP_MATPLAN[Math.min(HP_MATPLAN.length,Math.max(1,w))-1]}
+function hpShuf(a,r){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+/* nesne grubu: n tane emoji, kutu içine ızgara */
+function hpGroup(g,e,n,x,y,w,h,dash,ln){const N=Math.max(n,ln||0),cols=N<=3?N:N<=4?2:N<=6?3:N<=8?4:5,rows=Math.ceil(N/cols)||1;const s=Math.min(w/cols,h/rows)*.78;
+ g.save();g.font=`${s}px ${HPEF}`;g.textAlign='center';g.textBaseline='middle';for(let i=0;i<n;i++){const cx=x+w/2+((i%cols)-(cols-1)/2)*s*1.2,cy=y+h/2+(Math.floor(i/cols)-(rows-1)/2)*s*1.15;
+  if(dash&&i>=n-dash){g.setLineDash([6,8]);g.strokeStyle='#64748b';g.lineWidth=4;g.beginPath();g.arc(cx,cy,s*.42,0,7);g.stroke();g.setLineDash([])}else{g.fillStyle='#000';g.fillText(e,cx,cy)}}g.restore()}
+function hpCircle(g,x,y,r){g.save();g.strokeStyle='#334155';g.lineWidth=4;g.beginPath();g.arc(x,y,r,0,7);g.stroke();g.restore()}
+function hpBigDigit(g,t,x,y,h){g.save();g.font=`400 ${h}px ${ANTF}`;g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle='#e5e7eb';g.fillText(String(t),x,y);g.fillStyle=izPat(g);g.fillText(String(t),x,y);g.restore()}
+function hpMat(type,n,seed){const r=hpRng(seed+n*31+type.length*7);const nm=HP_MTN[type]||type;
+ const ins={esle:'Soldaki resmi sağdaki AYNI resimle çizgiyle birleştir. Yeşil noktadan başla.',sayesle:`Resimleri parmağınla tek tek say. Kaç tane? Doğru rakamla çizgiyle eşle (1–${n}).`,boyasay:'Rakamın üzerinden geç. Sonra rakam KADAR daire boya, fazlasını boyama.',
+  cokaz:'Üstteki satırlarda ÇOK olanı, alttakilerde AZ olanı daire içine al.',esit:'İki taraf EŞİT olsun: sağdaki kesikli daireleri çiz ve boya. Sonra iki tarafı da say.',topsembol:'Resimleri say. Toplam kadar daireyi boya. (Rakam yok, resimle topluyoruz.)',topsembol2:'Resimleri say, toplam kadar daire boya, sonra kaç tane olduğunu kutuya yaz.'}[type]||'';
+ const P=hpFrame('#16a34a','➕ MATEMATİK · ÖN HAZIRLIK',nm+(type==='esle'||type.startsWith('topsembol')?'':` (1–${n})`),ins);const {g,W}=P;g.textBaseline='middle';
+ const objs=hpShuf(HP_OBJ,r);
+ if(type==='esle'){const k=5,L=objs.slice(0,k),R=hpShuf(L,r);L.forEach((e,i)=>{const y=380+i*235;g.fillStyle='#f0fdf4';prRR(g,90,y-90,250,180,26);g.fill();prRR(g,W-340,y-90,250,180,26);g.fill();
+   g.font=`120px ${HPEF}`;g.textAlign='center';g.fillStyle='#000';g.fillText(e,215,y);g.fillText(R[i],W-215,y);hpDot(g,360,y);g.fillStyle='#334155';g.beginPath();g.arc(W-360,y,10,0,7);g.fill()});return P.c.toDataURL('image/jpeg',.9)}
+ if(type==='sayesle'){const k=Math.min(5,n);let nums=hpShuf([...Array(n)].map((_,i)=>i+1),r).slice(0,k);const R=hpShuf(nums,r);const sp=k<4?300:240;nums.forEach((c,i)=>{const y=(k<4?420:370)+i*sp,e=objs[i];
+   g.fillStyle='#f0fdf4';prRR(g,70,y-105,460,210,26);g.fill();hpGroup(g,e,c,80,y-100,440,200);hpDot(g,555,y);
+   g.fillStyle='#fff7ed';prRR(g,W-260,y-95,170,190,26);g.fill();g.fillStyle='#334155';g.beginPath();g.arc(W-285,y,10,0,7);g.fill();
+   g.font=`400 150px ${ANTF}`;g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle='#1e293b';g.fillText(String(R[i]),W-175,y+55);g.textBaseline='middle'});return P.c.toDataURL('image/jpeg',.9)}
+ if(type==='boyasay'){const rows=5,M=Math.max(5,Math.min(n+1,10));const nums=hpShuf([...Array(n)].map((_,i)=>i+1),r);for(let i=0;i<rows;i++){const c=nums[i%nums.length],y=360+i*245;
+   g.fillStyle='#f0fdf4';prRR(g,60,y-110,W-120,220,26);g.fill();hpBigDigit(g,c,170,y+70,190);hpDot(g,120,y+60);
+   const cols=Math.min(M,5),rws=Math.ceil(M/5),rad=rws>1?34:52;for(let k=0;k<M;k++){const cx=360+(k%5)*(rws>1?150:160),cy=y+(rws>1?(Math.floor(k/5)-.5)*90:0);hpCircle(g,cx,cy,rad)}}
+  return P.c.toDataURL('image/jpeg',.9)}
+ if(type==='cokaz'){for(let i=0;i<4;i++){const y=420+i*280;let a=1+Math.floor(r()*n),b=1+Math.floor(r()*n);while(b===a){b=1+Math.floor(r()*n)}const e=objs[i];
+   g.fillStyle='#1e293b';g.font=`800 32px ${PRF}`;g.textAlign='left';g.fillText(i<2?'ÇOK olanı daire içine al':'AZ olanı daire içine al',90,y-108);
+   [[a,90],[b,630]].forEach(([c,x])=>{g.fillStyle='#f0fdf4';prRR(g,x,y-80,480,220,26);g.fill();hpGroup(g,e,c,x+10,y-75,460,210,0,Math.max(a,b))})}
+  return P.c.toDataURL('image/jpeg',.9)}
+ if(type==='esit'){for(let i=0;i<4;i++){const y=380+i*285;const a=2+Math.floor(r()*(n-1)),m=Math.max(0,a-1-Math.floor(r()*Math.min(3,a-1)));const e=objs[i];
+   g.fillStyle='#f0fdf4';prRR(g,70,y-110,470,230,26);g.fill();hpGroup(g,e,a,80,y-105,450,220);g.fillStyle='#1e293b';g.font=`800 70px ${PRF}`;g.textAlign='center';g.fillText('=',W/2,y);
+   g.fillStyle='#fff7ed';prRR(g,660,y-110,470,230,26);g.fill();hpGroup(g,e,a,670,y-105,450,220,a-m)}
+  return P.c.toDataURL('image/jpeg',.9)}
+ if(type==='topsembol'||type==='topsembol2'){const yaz=type==='topsembol2';for(let i=0;i<4;i++){const y=420+i*285;const tot=2+Math.floor(r()*(n-1)),a=1+Math.floor(r()*(tot-1)),b=tot-a,e=objs[i];
+   g.fillStyle='#f0fdf4';prRR(g,50,y-120,300,170,24);g.fill();hpGroup(g,e,a,55,y-115,290,160,0,Math.max(a,b));g.fillStyle='#1e293b';g.font=`800 70px ${PRF}`;g.textAlign='center';g.fillText('+',395,y-35);
+   g.fillStyle='#f0fdf4';prRR(g,440,y-120,300,170,24);g.fill();hpGroup(g,e,b,445,y-115,290,160,0,Math.max(a,b));g.fillStyle='#1e293b';g.fillText('=',800,y-35);
+   const M=Math.min(10,n+1),rad=M>5?26:30;for(let k=0;k<M;k++){const cx=870+(k%5)*(rad*2.3),cy=y-80+Math.floor(k/5)*rad*2.4+(M<=5?45:0);hpCircle(g,cx,cy,rad)}
+   if(yaz){g.strokeStyle='#94a3b8';g.lineWidth=4;g.strokeRect(W-150,y+70,100,100);g.fillStyle='#64748b';g.font=`700 26px ${PRF}`;g.textAlign='right';g.fillText('Kaç tane? →',W-165,y+120)}}
+  return P.c.toDataURL('image/jpeg',.9)}
+ return hpRakam(Math.min(9,n))}
+
 /* veli mektubu */
 function hpMektup(w){const P=S.hp[w]||{};const d=hpDers(w),L=hpLetter(w);const st=(S.hpDil||{})[w];const PG=hpFrame('#7c3aed','🏠 EVDE BİRLİKTE',`${w}. hafta · Veli mektubu`,`Bu hafta: Basara 2. kitap ${d}. ders · “${k2Up(L)} ${L}” sesi`);const {g,W}=PG;
- const lines=[`Sevgili ailem,`,`Bu paketteki sayfalar, derste yaptıklarımızın EV versiyonudur:`,`aynı beceri, farklı örnekler.`,``,`🗓️ Her gün 10–15 dakika, 2–3 sayfa yeterli.`,`🟢 Yeşil noktadan başlatın; önce parmakla, sonra kalemle.`,`🗣️ “${L}” sesini zorlamadan, siz doğru söyleyerek örnek olun. Yanlışında düzeltmek yerine doğrusunu sevecen bir sesle tekrar edin.`,`⭐ Her çalışmadan sonra yıldızını boyamasına izin verin.`,`🎨 Boyama ve kale/ok sayfaları onun en sevdiği bölüm: ödül gibi kullanın.`];
+ const lines=[`Sevgili ailem,`,`Bu paketteki sayfalar, derste yaptıklarımızın EV versiyonudur:`,`aynı beceri, farklı örnekler.`,``,`🗓️ Her gün 10–15 dakika, 2–3 sayfa yeterli.`,`🔢 Matematik: ${hpMatFor(w).map(([t])=>HP_MTN[t]).filter((x,i,a)=>a.indexOf(x)===i).join(' · ')}. Önce parmakla tek tek sayalım; rakamla işlem yok.`,`🟢 Yeşil noktadan başlatın; önce parmakla, sonra kalemle.`,`🗣️ “${L}” sesini zorlamadan, siz doğru söyleyerek örnek olun. Yanlışında düzeltmek yerine doğrusunu sevecen bir sesle tekrar edin.`,`⭐ Her çalışmadan sonra yıldızını boyamasına izin verin.`,`🎨 Boyama ve kale/ok sayfaları onun en sevdiği bölüm: ödül gibi kullanın.`];
  if(st&&st.n)lines.push('',`📈 Derste “${L}” sesi: ${st.n} kelimeden ${st.ok} tanesini doğru söyledi.`);
  if(P.not)lines.push('','✍️ Öğretmenin notu:',...String(P.not).match(/.{1,52}(\s|$)/g)||[]);
  g.textAlign='left';g.textBaseline='alphabetic';let y=330;lines.forEach(t=>{g.fillStyle='#1e293b';g.font=`${t.startsWith('Sevgili')?800:600} 34px ${PRF}`;const ws=t.split(' ');let ln='';const out=[];ws.forEach(q=>{const tt=ln?ln+' '+q:q;if(g.measureText(tt).width>W-180&&ln){out.push(ln);ln='   '+q}else ln=tt});out.push(ln);out.forEach(l=>{g.fillText(l.trim()?l:'',90,y);y+=50})});
@@ -20167,20 +20222,20 @@ function hpBoyaKeys(){const a=[];['hayvan','satranc','robot','arac','doga','yeme
 function hpDefault(w){const d=hpDers(w),bk=hpBoyaKeys(),pl=k2Plan(d);const L=KZ2_L[d-1];
  const sat=bk.filter(x=>/kale/.test(x.key)),rob=bk.filter(x=>byPageList('robot').some(y=>y.key===x.key)),hay=bk.filter(x=>byPageList('hayvan').some(y=>y.key===x.key));
  const mk=(v)=>{const b1=hay[(w*2+v)%hay.length],b2=rob[(w+v)%Math.max(1,rob.length)]||bk[0];
-  const kz=pl.slice(v?3:0,v?6:3);const ops=[['top','cer'],['top','dog'],['cik','cer'],['cik','dog']];
+  const kz=[0,1,2,3,4].map(j=>pl[((v?5:0)+j)%pl.length]);/* v24: her PDF'te en az 5 okuma-yazma sayfası */const ops=[['top','cer'],['top','dog'],['cik','cer'],['cik','dog']];
   const it=[{s:'boya',k:'boya',a:b1.key,n:b1.n},{s:'boya',k:'boya',a:(v?b2:(sat[0]||b2)).key,n:(v?b2:(sat[0]||b2)).n},
    {s:'ok',k:'ok',a:w*10+v*4,n:'Okların üzerinden geç ve boya'},{s:'ok',k:'ok',a:w*10+v*4+1,n:'Robi\'yi evine götür'},
-   {s:'mat',k:'rakam',a:((w+v-1)%9)+1,n:`${((w+v-1)%9)+1} rakamı`},{s:'mat',k:'gi',a:ops[(w+v)%4].join(':'),n:'Görsel '+(ops[(w+v)%4][0]==='top'?'toplama':'çıkarma')},
+   ...hpMatFor(w).map(([t,n],j)=>({s:'mat',k:'mt',a:`${t}:${n}:${w*10+v*4+j}`,n:`${HP_MTN[t]}${t==='esle'?'':' · 1–'+n}`})),
    {s:'sat',k:'sat',a:w*10+v*4,n:'Kalenin üzerinden geç ve boya'},{s:'sat',k:'sat',a:w*10+v*4+1,n:'Kale nereye gider?'}];
   kz.forEach((q,j)=>it.push({s:'oku',k:'k2',a:`${d}:${pl.indexOf(q)}`,n:`Basara 2 · ${d}. ders · ${pl.indexOf(q)+1}. kâğıt`}));
   it.push({s:'dil',k:'dil',a:`${L}:${w*10+v*4}`,n:`“${L}” sesi · söyle ve boya`},{s:'dil',k:'dil',a:`${L}:${w*10+v*4+1}`,n:`“${L}” ses merdiveni`});
   return it.map(x=>Object.assign(x,{on:true}))};
- return {ders:d,mete:mk(0),veli:mk(1),not:''}}
-function hpGet(w){S.hp=S.hp||{};if(!S.hp[w]||!S.hp[w].mete)S.hp[w]=hpDefault(w);return S.hp[w]}
+ return {ders:d,mete:mk(0),veli:mk(1),not:'',v24:1}}
+function hpGet(w){S.hp=S.hp||{};const o=S.hp[w];if(!o||!o.mete||!o.v24){const D=hpDefault(w);if(o)D.not=o.not||'';S.hp[w]=D}return S.hp[w]}
 const HP_C={};
 async function hpRender(it){const key=it.k+'|'+it.a;if(HP_C[key])return HP_C[key];let u=null;await izFont();
  try{if(it.k==='boya'){const c=await prBoyaImg(it.a,false);u=c.toDataURL('image/jpeg',.88)}
-  else if(it.k==='ok')u=hpOk(+it.a);else if(it.k==='sat')u=hpSat(+it.a);else if(it.k==='rakam')u=hpRakam(+it.a);
+  else if(it.k==='ok')u=hpOk(+it.a);else if(it.k==='sat')u=hpSat(+it.a);else if(it.k==='rakam')u=hpRakam(+it.a);else if(it.k==='mt'){const [t,n,sd]=String(it.a).split(':');u=hpMat(t,+n,+sd)}
   else if(it.k==='gi'){const [op,kd]=String(it.a).split(':');const cap=await prCapture(()=>giPage(op,kd));u=cap[0]&&cap[0].bg}
   else if(it.k==='k2'){const [d,j]=String(it.a).split(':').map(Number);const q=k2Plan(d)[j];if(q)u=kzDraw(d,`📗 2. kitap s.${q.p}${q.p2!==q.p?'–'+q.p2:''} · ${q.i+1}/${q.n}. kâğıt`,q.items,q.i===q.n-1,k2Frame)}
   else if(it.k==='dil'){const [L,sd]=String(it.a).split(':');u=hpDil(L,+sd)}}catch(e){console.warn(e)}
@@ -20189,13 +20244,14 @@ async function hpRender(it){const key=it.k+'|'+it.a;if(HP_C[key])return HP_C[key
 function hpSwap(w,who,i){const P=hpGet(w),it=P[who][i];const bk=hpBoyaKeys();
  if(it.k==='boya'){const j=bk.findIndex(x=>x.key===it.a);const n=bk[(j+1+Math.floor(Math.random()*(bk.length-1)))%bk.length];it.a=n.key;it.n=n.n}
  else if(it.k==='ok'||it.k==='sat'){it.a=+it.a+2}
+ else if(it.k==='mt'){const [t,n,sd]=it.a.split(':');it.a=`${t}:${n}:${+sd+7}`}
  else if(it.k==='rakam'){it.a=(+it.a%9)+1;it.n=`${it.a} rakamı`}
  else if(it.k==='gi'){const o=['top:cer','top:dog','cik:cer','cik:dog'];it.a=o[(o.indexOf(it.a)+1)%4];it.n='Görsel '+(it.a.startsWith('top')?'toplama':'çıkarma');delete HP_C['gi|'+it.a]}
  else if(it.k==='k2'){const [d,j]=it.a.split(':').map(Number);const n=k2Plan(d).length;it.a=`${d}:${(j+1)%n}`;it.n=`Basara 2 · ${d}. ders · ${(j+1)%n+1}. kâğıt`}
  else if(it.k==='dil'){const [L,sd]=it.a.split(':');it.a=`${L}:${+sd+2}`}
  if(it.k==='gi')Object.keys(HP_C).filter(k=>k.startsWith('gi|')).forEach(k=>delete HP_C[k]);save();hpUI(w,who)}
 function hpAdd(w,who,s){const P=hpGet(w);const L=hpLetter(w),d=hpDers(w);const bk=hpBoyaKeys();const r=Math.floor(Math.random()*1000);
- const nu={boya:()=>{const b=bk[r%bk.length];return{s,k:'boya',a:b.key,n:b.n}},ok:()=>({s,k:'ok',a:r,n:r%2?'Robi\'yi evine götür':'Okların üzerinden geç ve boya'}),mat:()=>({s,k:'rakam',a:r%9+1,n:`${r%9+1} rakamı`}),
+ const nu={boya:()=>{const b=bk[r%bk.length];return{s,k:'boya',a:b.key,n:b.n}},ok:()=>({s,k:'ok',a:r,n:r%2?'Robi\'yi evine götür':'Okların üzerinden geç ve boya'}),mat:()=>{const pl=hpMatFor(w),[t,n]=pl[r%pl.length];return{s,k:'mt',a:`${t}:${n}:${r}`,n:`${HP_MTN[t]}${t==='esle'?'':' · 1–'+n}`}},
   sat:()=>({s,k:'sat',a:r,n:r%2?'Kale nereye gider?':'Kalenin üzerinden geç ve boya'}),oku:()=>{const n=k2Plan(d).length;const j=r%n;return{s,k:'k2',a:`${d}:${j}`,n:`Basara 2 · ${d}. ders · ${j+1}. kâğıt`}},dil:()=>({s,k:'dil',a:`${L}:${r}`,n:r%2?`“${L}” ses merdiveni`:`“${L}” sesi · söyle ve boya`})}[s]();
  nu.on=true;const arr=P[who];let at=-1;arr.forEach((x,k)=>{if(x.s===s)at=k});arr.splice(at<0?arr.length:at+1,0,nu);save();hpUI(w,who)}
 function hpMove(w,who,i,dir){const a=hpGet(w)[who];let j=i+dir;while(j>=0&&j<a.length&&a[j].s!==a[i].s)j+=dir;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];save();hpUI(w,who)}
@@ -20218,13 +20274,24 @@ function hpUI(w,who){HP_WHO=who;S.hpWeek=w;const el=$('#hps');if(!el)return;cons
  el.innerHTML=`<div class="hphd"><button class="kback" onclick="hpClose()">⬅ Geri</button><div class="hpwk"><button onclick="hpUI(${Math.max(1,w-1)},'${who}')">◀</button><b>${w}. hafta</b><button onclick="hpUI(${w+1},'${who}')">▶</button></div>
  <label class="hpders">📗 Basara 2 dersi <select onchange="hpSetDers(${w},this.value)">${KZ2_L.map((l,i)=>`<option value="${i+1}" ${i+1===hpDers(w)?'selected':''}>${i+1}. ders · ${k2Up(l)} ${l}</option>`).join('')}</select></label></div>
  <div class="hptabs"><button class="${who==='mete'?'on':''}" onclick="hpUI(${w},'mete')">👦 Mete'nin paketi (derste)</button><button class="${who==='veli'?'on':''}" onclick="hpUI(${w},'veli')">🏠 Veli paketi (evde · farklı örnekler)</button></div>
- <p class="hpinfo">Haftanın sesi: <b>“${k2Up(L)} ${L}”</b> · Sıra: Boyama → Robotik → Matematik → Satranç → Okuma-yazma → Dil-konuşma · Sayfaya dokun: büyük gör · ✓ ile pakete al/çıkar · 🔄 başka örnek</p>
+ <p class="hpinfo">📆 Yıllık plan: <b>${Math.ceil(w/4)}. ay · ${w}. hafta</b> · Matematik: <b>${hpMatFor(w).map(([t,n])=>HP_MTN[t]+(t==='esle'?'':' 1–'+n)).join(' + ')}</b><br>Haftanın sesi: <b>“${k2Up(L)} ${L}”</b> · Sıra: Boyama → Robotik → Matematik → Satranç → Okuma-yazma → Dil-konuşma · Sayfaya dokun: büyük gör · ✓ ile pakete al/çıkar · 🔄 başka örnek</p>
  ${who==='veli'?`<div class="hpnot"><label>✍️ Veli mektubuna notunuz (isteğe bağlı)</label><textarea oninput="hpGet(${w}).not=this.value;save()" placeholder="Örn. Bu hafta 'r' sesinde çok güzel ilerledi…">${esc(P.not||'')}</textarea><div><button onclick="hpCopy(${w})">📋 Mete'ninkinin aynısını yap</button><button onclick="hpReset(${w},'veli')">↺ Varsayılana dön</button></div></div>`:`<div class="hpnot"><div><button onclick="hpReset(${w},'mete')">↺ Varsayılana dön</button><button onclick="hpSoyle(${w})">🗣️ Söyle Bakalım (tahtada “${L}” sesi)</button></div></div>`}
  ${secs}
- <div class="hpfoot"><button class="m" onclick="hpPdf(${w},'mete')">🖨️ Mete PDF / Yazdır (${P.mete.filter(x=>x.on).length})</button><button class="v" onclick="hpPdf(${w},'veli')">🏠 Veli PDF / Yazdır (${P.veli.filter(x=>x.on).length+1})</button><button class="w" onclick="hpMsg(${w})">💬 Veli mesajı</button></div>`;
+ <div class="hpfoot"><button class="w" onclick="hpYil()">📆 Yıllık plan</button><button class="m" onclick="hpAy(${w},'mete')">🗂️ Ayın Mete PDF'i</button><button class="v" onclick="hpAy(${w},'veli')">🗂️ Ayın Veli PDF'i</button><button class="m" onclick="hpPdf(${w},'mete')">🖨️ Mete PDF / Yazdır (${P.mete.filter(x=>x.on).length})</button><button class="v" onclick="hpPdf(${w},'veli')">🏠 Veli PDF / Yazdır (${P.veli.filter(x=>x.on).length+1})</button><button class="w" onclick="hpMsg(${w})">💬 Veli mesajı</button></div>`;
  /* küçük resimleri sırayla üret */
  (async()=>{for(const th of el.querySelectorAll('.hpth')){if(!document.body.contains(th))return;const it=arr[+th.dataset.i];const u=await hpRender(it);if(u)th.innerHTML=`<img src="${u}" alt="">`;await new Promise(r=>setTimeout(r,10))}})();save()}
 async function hpView(w,who,i){const it=hpGet(w)[who][i];const u=await hpRender(it);if(!u)return;hpClose();openBoard({bg:u,title:`${w}. hafta · ${it.n}`,key:'hp:'+w+who+i})}
+
+/* v24: 📆 Yıllık plan görünümü ve 🗂️ aylık (4 hafta) tek PDF */
+function hpYil(){let el=$('#hpyil');if(!el){el=document.createElement('div');el.id='hpyil';document.body.appendChild(el)}const cur=S.hpWeek||1;
+ const rows=[...Array(36)].map((_,i)=>{const w=i+1,d=Math.min(21,(S.hp&&S.hp[w]&&S.hp[w].ders)||w),L=KZ2_L[d-1]||'';const m=hpMatFor(w).map(([t,n])=>HP_MTN[t]+(t==='esle'||t.startsWith('topsembol')?'':' 1–'+n)).join(' + ');
+  return `<tr class="${w===cur?'on':''} ${w<cur?'old':''}" onclick="$('#hpyil').remove();hpOpen(${w})"><td>${Math.ceil(w/4)}. ay</td><td><b>${w}. hafta</b></td><td>${w<=21?d+'. ders · '+k2Up(L)+' '+L:'Tekrar · '+d+'. ders'}</td><td>${m}</td></tr>`}).join('');
+ el.innerHTML=`<div class="hpyc"><div class="hpyh"><b>📆 Yıllık plan · 36 hafta</b><button onclick="$('#hpyil').remove()">✕</button></div><p class="mut">Matematik sırası: ① eşle / say-eşle → ② çok-az-eşit → ③ toplama RESİMLE (rakamsız). Okuma-yazma: Basara 2 dersleri sırayla. Bir haftaya dokun: o haftanın paketi açılır.</p><table><tr><th>Ay</th><th>Hafta</th><th>Okuma-yazma</th><th>Matematik</th></tr>${rows}</table></div>`;
+ setTimeout(()=>{const o=el.querySelector('tr.on');if(o)o.scrollIntoView({block:'center'})},50)}
+async function hpAy(w,who){const a=Math.floor((w-1)/4)*4+1;const items=[];busy(`${Math.ceil(w/4)}. ay paketi hazırlanıyor…`);
+ try{for(let k=a;k<a+4;k++){const P=hpGet(k);if(who==='veli')items.push({src:hpMektup(k),title:`${k}. hafta · Veli mektubu`});for(const it of P[who].filter(x=>x.on)){const u=await hpRender(it);if(u)items.push({src:u,title:`${k}. hafta · ${it.n}${who==='veli'?' · Evde':''}`})}}}finally{busy(false)}
+ prRun(items)}
+(function(){const s=document.createElement('style');s.textContent=`#hpyil{position:fixed;inset:0;z-index:168;background:#0006;display:flex;align-items:center;justify-content:center}.hpyc{background:#fff;border-radius:20px;width:min(1000px,96vw);max-height:90vh;overflow:auto;padding:16px}.hpyh{display:flex;justify-content:space-between;align-items:center;font-size:22px;position:sticky;top:-16px;background:#fff;padding:6px 0}.hpyh button{border:0;background:#f1f5f9;border-radius:50%;width:40px;height:40px;font-size:18px}.hpyc table{width:100%;border-collapse:collapse;font-size:15px}.hpyc th{text-align:left;background:#ede9fe;padding:8px}.hpyc td{padding:8px;border-bottom:1px solid #f1f5f9;cursor:pointer}.hpyc tr.on td{background:#dcfce7;font-weight:800}.hpyc tr.old td{color:#94a3b8}.hpyc tr:hover td{background:#faf5ff}`;document.head.appendChild(s)})();
 /* 🗣️ Söyle Bakalım — tahtada etkileşimli ses çalışması */
 let HPS={};
 function hpSoyle(w){const L=hpLetter(w);const bank=(HP_W[L]||HP_W.r).slice().sort(()=>Math.random()-.5);HPS={w,L,bank,i:0,ok:0,yakin:0};let el=$('#hpsy');if(!el){el=document.createElement('div');el.id='hpsy';document.body.appendChild(el)}hpSoyleUI()}
