@@ -20087,14 +20087,14 @@ const HP_W={r:[['araba','🚗'],['arı','🐝'],['armut','🍐'],['fare','🐭']
  y:[['yıldız','⭐'],['yumurta','🥚'],['ayı','🐻'],['yaprak','🍃'],['ayakkabı','👟'],['yılan','🐍'],['ay','🌙'],['uydu','🛰️']],
  l:[['limon','🍋'],['lale','🌷'],['elma','🍎'],['balık','🐟'],['kalem','✏️'],['balon','🎈'],['aslan','🦁'],['lamba','💡']],
  b:[['balık','🐟'],['balon','🎈'],['bebek','👶'],['bal','🍯'],['ayakkabı','👟'],['kurbağa','🐸'],['kelebek','🦋'],['robot','🤖']],
- g:[['gemi','🚢'],['göz','👁️'],['gitar','🎸'],['güneş','☀️'],['kurbağa','🐸'],['gözlük','👓'],['gül','🌹'],['goril','🦍']],
+ g:[['gemi','🚢'],['göz','👁️'],['gitar','🎸'],['güneş','☀️'],['gergedan','🦏'],['gözlük','👓'],['gül','🌹'],['goril','🦍']],
  c:[['cadı','🧙'],['karınca','🐜'],['ceket','🧥'],['cüzdan','👛'],['civciv','🐥'],['güvercin','🕊️']],
  p:[['pasta','🎂'],['patates','🥔'],['penguen','🐧'],['kapı','🚪'],['top','⚽'],['papağan','🦜'],['pizza','🍕'],['portakal','🍊']],
  h:[['horoz','🐓'],['hindi','🦃'],['havuç','🥕'],['hamburger','🍔'],['kahve','☕'],['helikopter','🚁'],['ahtapot','🐙'],['hediye','🎁']],
  v:[['vazo','🏺'],['havuç','🥕'],['tavuk','🐔'],['tavşan','🐰'],['ev','🏠'],['vapur','⛴️'],['kavun','🍈'],['güvercin','🕊️']],
- f:[['fil','🐘'],['fare','🐭'],['fener','🔦'],['fırça','🖌️'],['fıstık','🥜'],['futbol','⚽'],['kafes','🐦'],['fincan','☕']],
+ f:[['fil','🐘'],['fare','🐭'],['fener','🔦'],['fırça','🖌️'],['fıstık','🥜'],['futbol','⚽'],['fok','🦭'],['fincan','☕']],
  ğ:[['dağ','⛰️'],['ağaç','🌳'],['yağmur','🌧️'],['kurbağa','🐸'],['buğday','🌾'],['tuğla','🧱']],
- j:[['jip','🚙'],['bagaj','🧳'],['jaguar','🐆'],['ruj','💄'],['pijama','🛌']]};
+ j:[['jip','🚙'],['bagaj','🧳'],['jaguar','🐆'],['ruj','💄'],['jöle','🍮']]};
 const HPEF='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
 const HP_V='aeıioöuü';
 function hpRng(seed){let s=(seed*9301+49297)%233280||7;return()=>{s=(s*9301+49297)%233280;return s/233280}}
@@ -20158,22 +20158,22 @@ function hpDil(L,seed){const mode=seed%2;const U=k2Up(L);const bank=HP_W[L]||HP_
 /* veli mektubu */
 function hpMektup(w){const P=S.hp[w]||{};const d=hpDers(w),L=hpLetter(w);const st=(S.hpDil||{})[w];const PG=hpFrame('#7c3aed','🏠 EVDE BİRLİKTE',`${w}. hafta · Veli mektubu`,`Bu hafta: Basara 2. kitap ${d}. ders · “${k2Up(L)} ${L}” sesi`);const {g,W}=PG;
  const lines=[`Sevgili ailem,`,`Bu paketteki sayfalar, derste yaptıklarımızın EV versiyonudur:`,`aynı beceri, farklı örnekler.`,``,`🗓️ Her gün 10–15 dakika, 2–3 sayfa yeterli.`,`🟢 Yeşil noktadan başlatın; önce parmakla, sonra kalemle.`,`🗣️ “${L}” sesini zorlamadan, siz doğru söyleyerek örnek olun. Yanlışında düzeltmek yerine doğrusunu sevecen bir sesle tekrar edin.`,`⭐ Her çalışmadan sonra yıldızını boyamasına izin verin.`,`🎨 Boyama ve kale/ok sayfaları onun en sevdiği bölüm: ödül gibi kullanın.`];
- if(st&&st.n)lines.push('',`📈 Derste “${L}” sesi: ${st.n} kelimenin ${st.ok}'ini doğru söyledi.`);
+ if(st&&st.n)lines.push('',`📈 Derste “${L}” sesi: ${st.n} kelimeden ${st.ok} tanesini doğru söyledi.`);
  if(P.not)lines.push('','✍️ Öğretmenin notu:',...String(P.not).match(/.{1,52}(\s|$)/g)||[]);
  g.textAlign='left';g.textBaseline='alphabetic';let y=330;lines.forEach(t=>{g.fillStyle='#1e293b';g.font=`${t.startsWith('Sevgili')?800:600} 34px ${PRF}`;const ws=t.split(' ');let ln='';const out=[];ws.forEach(q=>{const tt=ln?ln+' '+q:q;if(g.measureText(tt).width>W-180&&ln){out.push(ln);ln='   '+q}else ln=tt});out.push(ln);out.forEach(l=>{g.fillText(l.trim()?l:'',90,y);y+=50})});
- g.fillStyle='#64748b';g.font=`700 30px ${PRF}`;g.fillText('Sevgiyle, Barış Öğretmen',90,Math.max(y+40,1460));return PG.c.toDataURL('image/jpeg',.9)}
+ g.fillStyle='#64748b';g.font=`700 30px ${PRF}`;g.fillText('Sevgiyle, Barış Öğretmen',90,Math.min(Math.max(y+40,1460),1560));return PG.c.toDataURL('image/jpeg',.9)}
 /* --- planlama --- */
 function hpBoyaKeys(){const a=[];['hayvan','satranc','robot','arac','doga','yemek'].forEach(c=>{try{byPageList(c).forEach(x=>a.push(x))}catch(e){}});return a}
 function hpDefault(w){const d=hpDers(w),bk=hpBoyaKeys(),pl=k2Plan(d);const L=KZ2_L[d-1];
  const sat=bk.filter(x=>/kale/.test(x.key)),rob=bk.filter(x=>byPageList('robot').some(y=>y.key===x.key)),hay=bk.filter(x=>byPageList('hayvan').some(y=>y.key===x.key));
- const mk=(v)=>{const b1=hay[(w*2+v)%hay.length],b2=(v?sat:rob)[(w+v)%Math.max(1,(v?sat:rob).length)]||bk[0];
+ const mk=(v)=>{const b1=hay[(w*2+v)%hay.length],b2=rob[(w+v)%Math.max(1,rob.length)]||bk[0];
   const kz=pl.slice(v?3:0,v?6:3);const ops=[['top','cer'],['top','dog'],['cik','cer'],['cik','dog']];
-  const it=[{s:'boya',k:'boya',a:b1.key,n:b1.n},{s:'boya',k:'boya',a:(sat[0]||b2).key,n:(sat[0]||b2).n},
-   {s:'ok',k:'ok',a:w*10+v*5,n:'Okların üzerinden geç ve boya'},{s:'ok',k:'ok',a:w*10+v*5+1,n:'Robi\'yi evine götür'},
+  const it=[{s:'boya',k:'boya',a:b1.key,n:b1.n},{s:'boya',k:'boya',a:(v?b2:(sat[0]||b2)).key,n:(v?b2:(sat[0]||b2)).n},
+   {s:'ok',k:'ok',a:w*10+v*4,n:'Okların üzerinden geç ve boya'},{s:'ok',k:'ok',a:w*10+v*4+1,n:'Robi\'yi evine götür'},
    {s:'mat',k:'rakam',a:((w+v-1)%9)+1,n:`${((w+v-1)%9)+1} rakamı`},{s:'mat',k:'gi',a:ops[(w+v)%4].join(':'),n:'Görsel '+(ops[(w+v)%4][0]==='top'?'toplama':'çıkarma')},
-   {s:'sat',k:'sat',a:w*10+v*5,n:'Kalenin üzerinden geç ve boya'},{s:'sat',k:'sat',a:w*10+v*5+1,n:'Kale nereye gider?'}];
+   {s:'sat',k:'sat',a:w*10+v*4,n:'Kalenin üzerinden geç ve boya'},{s:'sat',k:'sat',a:w*10+v*4+1,n:'Kale nereye gider?'}];
   kz.forEach((q,j)=>it.push({s:'oku',k:'k2',a:`${d}:${pl.indexOf(q)}`,n:`Basara 2 · ${d}. ders · ${pl.indexOf(q)+1}. kâğıt`}));
-  it.push({s:'dil',k:'dil',a:`${L}:${w*10+v*5}`,n:`“${L}” sesi · söyle ve boya`},{s:'dil',k:'dil',a:`${L}:${w*10+v*5+1}`,n:`“${L}” ses merdiveni`});
+  it.push({s:'dil',k:'dil',a:`${L}:${w*10+v*4}`,n:`“${L}” sesi · söyle ve boya`},{s:'dil',k:'dil',a:`${L}:${w*10+v*4+1}`,n:`“${L}” ses merdiveni`});
   return it.map(x=>Object.assign(x,{on:true}))};
  return {ders:d,mete:mk(0),veli:mk(1),not:''}}
 function hpGet(w){S.hp=S.hp||{};if(!S.hp[w]||!S.hp[w].mete)S.hp[w]=hpDefault(w);return S.hp[w]}
@@ -20187,7 +20187,7 @@ async function hpRender(it){const key=it.k+'|'+it.a;if(HP_C[key])return HP_C[key
  if(u)HP_C[key]=u;return u}
 /* değiştir: aynı türde başka örnek */
 function hpSwap(w,who,i){const P=hpGet(w),it=P[who][i];const bk=hpBoyaKeys();
- if(it.k==='boya'){const j=bk.findIndex(x=>x.key===it.a);const n=bk[(j+1+Math.floor(Math.random()*bk.length))%bk.length];it.a=n.key;it.n=n.n}
+ if(it.k==='boya'){const j=bk.findIndex(x=>x.key===it.a);const n=bk[(j+1+Math.floor(Math.random()*(bk.length-1)))%bk.length];it.a=n.key;it.n=n.n}
  else if(it.k==='ok'||it.k==='sat'){it.a=+it.a+2}
  else if(it.k==='rakam'){it.a=(+it.a%9)+1;it.n=`${it.a} rakamı`}
  else if(it.k==='gi'){const o=['top:cer','top:dog','cik:cer','cik:dog'];it.a=o[(o.indexOf(it.a)+1)%4];it.n='Görsel '+(it.a.startsWith('top')?'toplama':'çıkarma');delete HP_C['gi|'+it.a]}
@@ -20198,7 +20198,7 @@ function hpAdd(w,who,s){const P=hpGet(w);const L=hpLetter(w),d=hpDers(w);const b
  const nu={boya:()=>{const b=bk[r%bk.length];return{s,k:'boya',a:b.key,n:b.n}},ok:()=>({s,k:'ok',a:r,n:r%2?'Robi\'yi evine götür':'Okların üzerinden geç ve boya'}),mat:()=>({s,k:'rakam',a:r%9+1,n:`${r%9+1} rakamı`}),
   sat:()=>({s,k:'sat',a:r,n:r%2?'Kale nereye gider?':'Kalenin üzerinden geç ve boya'}),oku:()=>{const n=k2Plan(d).length;const j=r%n;return{s,k:'k2',a:`${d}:${j}`,n:`Basara 2 · ${d}. ders · ${j+1}. kâğıt`}},dil:()=>({s,k:'dil',a:`${L}:${r}`,n:r%2?`“${L}” ses merdiveni`:`“${L}” sesi · söyle ve boya`})}[s]();
  nu.on=true;const arr=P[who];let at=-1;arr.forEach((x,k)=>{if(x.s===s)at=k});arr.splice(at<0?arr.length:at+1,0,nu);save();hpUI(w,who)}
-function hpMove(w,who,i,dir){const a=hpGet(w)[who];const j=i+dir;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];save();hpUI(w,who)}
+function hpMove(w,who,i,dir){const a=hpGet(w)[who];let j=i+dir;while(j>=0&&j<a.length&&a[j].s!==a[i].s)j+=dir;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];save();hpUI(w,who)}
 function hpDel(w,who,i){const a=hpGet(w)[who];a.splice(i,1);save();hpUI(w,who)}
 function hpTog(w,who,i){const it=hpGet(w)[who][i];it.on=!it.on;save();hpUI(w,who)}
 function hpCopy(w){const P=hpGet(w);P.veli=JSON.parse(JSON.stringify(P.mete));save();hpUI(w,'veli');toast('Veli paketi, Mete\'ninkiyle aynı yapıldı')}
@@ -20229,7 +20229,7 @@ async function hpView(w,who,i){const it=hpGet(w)[who][i];const u=await hpRender(
 let HPS={};
 function hpSoyle(w){const L=hpLetter(w);const bank=(HP_W[L]||HP_W.r).slice().sort(()=>Math.random()-.5);HPS={w,L,bank,i:0,ok:0,yakin:0};let el=$('#hpsy');if(!el){el=document.createElement('div');el.id='hpsy';document.body.appendChild(el)}hpSoyleUI()}
 function hpHece(w){return(typeof heceOf==='function'?heceOf(w):[w])}
-function hpSoyleUI(){const el=$('#hpsy');if(!el)return;const {bank,i,L}=HPS;if(i>=bank.length){const st=(S.hpDil=S.hpDil||{});st[HPS.w]={n:bank.length,ok:HPS.ok,yakin:HPS.yakin};save();el.innerHTML=`<div class="hpsyc"><div class="hpsyem">🌟</div><h2>Harika!</h2><p>“${L}” sesi: ${bank.length} kelimenin ${HPS.ok}'i doğru, ${HPS.yakin}'i yakın.</p><p class="mut">Sonuç veli mektubuna eklenir.</p><button onclick="$('#hpsy').remove()">Bitti</button></div>`;try{stCele('Aferin!')}catch(e){}say('Harika! Çok güzel söyledin.');return}
+function hpSoyleUI(){const el=$('#hpsy');if(!el)return;const {bank,i,L}=HPS;if(i>=bank.length){const st=(S.hpDil=S.hpDil||{});st[HPS.w]={n:bank.length,ok:HPS.ok,yakin:HPS.yakin};save();el.innerHTML=`<div class="hpsyc"><div class="hpsyem">🌟</div><h2>Harika!</h2><p>“${L}” sesi: ${bank.length} kelimeden ${HPS.ok} tanesi doğru, ${HPS.yakin} tanesi yakın.</p><p class="mut">Sonuç veli mektubuna eklenir.</p><button onclick="$('#hpsy').remove()">Bitti</button></div>`;try{stCele('Aferin!')}catch(e){}say('Harika! Çok güzel söyledin.');return}
  const [wd,e]=bank[i];el.innerHTML=`<div class="hpsyc"><div class="hpsytop"><button onclick="$('#hpsy').remove()">✕</button><span>${i+1}/${bank.length}</span></div><div class="hpsyem">${e}</div><div class="hpsyw">${[...wd].map(c=>`<span class="${c===L?'r':''}">${c}</span>`).join('')}</div>
  <div class="hpsyb"><button onclick="say('${Q(wd)}')">🔊 Dinle</button><button onclick="hpSlow()">🐢 Hece hece</button></div><div class="hpsyb"><button class="ok" onclick="hpRes('ok')">✅ Doğru</button><button class="yk" onclick="hpRes('yakin')">🙂 Yakın</button><button class="tk" onclick="hpRes('tekrar')">🔁 Tekrar</button></div></div>`;setTimeout(()=>say(wd),300)}
 function hpSlow(){const w=HPS.bank[HPS.i][0];const h=hpHece(w);let t=0;h.forEach(x=>{setTimeout(()=>say(x),t);t+=900});setTimeout(()=>say(w),t+200)}
