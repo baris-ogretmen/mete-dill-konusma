@@ -7792,11 +7792,12 @@ function worksSummary(list) {
 }
 
 /* ================== v5: SÜRÜM BİLGİSİ ================== */
-const APP_VER = "25.0",
+const APP_VER = "26.0",
   APP_DATE = "12 Aralık 2026",
-  APP_LINES = 20454,
-  APP_KB = 1442;
+  APP_LINES = 20469,
+  APP_KB = 1444;
 const CHANGELOG = [
+  ["26.0","12 Aralık 2026","Her yazdırılan sayfada büyük ve net sayfa numarası (alt şeritte Sayfa X / Y, sağ üstte numara); Basara kâğıtlarında yalnız kitap sayfası yazıyor (kâğıt sayacı kaldırıldı)"],
   ["25.0","12 Aralık 2026","Haftalık paket 2. ay (5–8. hafta): yeni matematik (bire bir eşle, çok/az/eşit üçlü, örüntü, zar noktası, say ve rakamı bul), robotik (okları Tale-Bot rengine boya, Robi'nin kodunu takip et), satranç yeni taş FİL, dil-konuşma ses avı; veli paketi tamamen ayrı örnekler ve ayrı okuma sayfaları"],
   ["24.0","28 Kasım 2026","Matematik ön hazırlık: eşle → say-eşle (rakamı nesne sayısı kadar) → rakam kadar boya → çok/az → eşit; toplama sonra RESİMLE (rakamsız); 36 haftalık yıllık plan (1. ay hazır); her pakette en az 5 okuma-yazma sayfası; robotik oklar Tale-Bot renkleri: İLERİ (yukarı) yeşil, GERİ (aşağı) kırmızı, SOL sarı, SAĞ mavi"],
   ["23.0","28 Kasım 2026","Haftalık Paket Stüdyosu: Boyama → Robotik (okların üzerinden geç) → Matematik → Satranç (kalenin üzerinden geç) → Basara 2 okuma-yazma → Dil-konuşma; Mete ve Veli paketi ayrı, sayfa sayfa aç/kapat, değiştir, sırala, sil, ekle; veli mektubu + not; Söyle Bakalım (tahtada ses çalışması); bütün yazı ANETİL/MEB dik temel harfe uygun (doğru küçük a)"],
@@ -20437,6 +20438,20 @@ const _hpMat39=hpMat;hpMat=function(t,n,sd){return ['birebir','cae','oruntu','za
 const _hpRender39=hpRender;hpRender=async function(it){if(['ok2','sat2','sat3','av'].includes(it.k)){const key=it.k+'|'+it.a;if(HP_C[key])return HP_C[key];await izFont();let u=null;
   try{if(it.k==='ok2'){const [k,s]=String(it.a).split(':');u=hpOk2(k,+s)}else if(it.k==='sat2')u=hpSat2(+it.a);else if(it.k==='sat3'){const [m,s]=String(it.a).split(':');u=hpSat3(+m,+s)}else{const [L,s]=String(it.a).split(':');u=hpAv(L,+s)}}catch(e){console.warn(e)}if(u)HP_C[key]=u;return u}return _hpRender39(it)};
 const _hpSwap39=hpSwap;hpSwap=function(w,who,i){const it=hpGet(w)[who][i];if(['ok2','av','sat3'].includes(it.k)){const [k,s]=it.a.split(':');it.a=`${k}:${+s+2}`;save();return hpUI(w,who)}if(it.k==='sat2'){it.a=+it.a+2;save();return hpUI(w,who)}return _hpSwap39(w,who,i)};
+
+/* ===== v26 · Her sayfada büyük, net SAYFA NUMARASI + Basara kâğıtlarında yalnız KİTAP SAYFASI (karışmasın diye) ===== */
+const _prCompose40=prCompose;
+prCompose=async function(src,title,n,N){const u=await _prCompose40(src,title,n,N);if(!n)return u;const im=await prImg(u);const c=document.createElement('canvas');c.width=im.naturalWidth||im.width;c.height=im.naturalHeight||im.height;const g=c.getContext('2d');g.drawImage(im,0,0);
+ const W=c.width,H=c.height,fy=H-118,t=N>1?`Sayfa ${n} / ${N}`:`Sayfa ${n}`;g.font=`900 32px ${PRF}`;const tw=g.measureText(t).width+44,x=W-60-10-tw,y=fy+10;
+ g.fillStyle='#1e293b';prRR(g,x,y,tw,52,26);g.fill();g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.fillText(t,x+tw/2,y+27);
+ /* sol üst köşede de küçük numara: kâğıtlar karışırsa hemen görülsün */
+ g.font=`900 30px ${PRF}`;const t2=String(n),w2=Math.max(56,g.measureText(t2).width+28);g.fillStyle='#fff';g.fillRect(W-260,24,220,58);g.fillStyle='#4f46e5';prRR(g,W-48-w2,26,w2,52,26);g.fill();g.fillStyle='#fff';g.fillText(t2,W-48-w2/2,53);
+ g.textAlign='right';g.fillStyle='#64748b';g.font=`600 24px ${PRF}`;g.fillText(new Date().toLocaleDateString('tr-TR'),W-48-w2-14,52);
+ return c.toDataURL('image/jpeg',.9)};
+function hpK2Name(d,j){const q=k2Plan(d)[j];if(!q)return `Basara 2 · ${d}. ders`;return `Basara 2 · ${d}. ders · kitap sayfası ${q.p}${q.p2!==q.p?'–'+q.p2:''}`}
+const _hpRender40=hpRender;hpRender=async function(it){if(it.k==='k2'){const key='k2b|'+it.a;if(HP_C[key])return HP_C[key];await izFont();const [d,j]=String(it.a).split(':').map(Number);const q=k2Plan(d)[j];let u=null;
+  try{if(q)u=kzDraw(d,`📗 Basara 2. kitap · kitap sayfası ${q.p}${q.p2!==q.p?'–'+q.p2:''}`,q.items,q.i===q.n-1,k2Frame)}catch(e){console.warn(e)}if(u)HP_C[key]=u;return u}return _hpRender40(it)};
+const _hpGet40=hpGet;hpGet=function(w){const P=_hpGet40(w);['mete','veli'].forEach(who=>(P[who]||[]).forEach(it=>{if(it.k==='k2'){const [d,j]=String(it.a).split(':').map(Number);it.n=hpK2Name(d,j)}}));return P};
 (function boot() {
   const q = new URLSearchParams(location.search);
   const t = q.get("tahta");
