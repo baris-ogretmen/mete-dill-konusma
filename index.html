@@ -7794,7 +7794,7 @@ function worksSummary(list) {
 /* ================== v5: SÜRÜM BİLGİSİ ================== */
 const APP_VER = "28.0",
   APP_DATE = "21 Aralık 2026",
-  APP_LINES = 21006,
+  APP_LINES = 21007,
   APP_KB = 1493;
 const CHANGELOG = [
   ["28.0","21 Aralık 2026","Veli modu: Mete'nin tabletine ?veli bağlantısıyla kurulur; veli yalnız oyunları (boyama, oyunlar, okuma, hece oyunu), bu tablette yapılanları, haftalık raporu ve evde destek önerilerini görür. Notlar, ayarlar, ücret takibi, yapay zekâ ve ders yönetimi öğretmen şifresiyle açılır (🔒 2 sn basılı tut). Eşitlemede öğretmenin özel notları, ücret bilgisi ve anahtarlar veli cihazına geçmez."],
@@ -20564,7 +20564,8 @@ function vmTeacher() {
     modal(`<h3>🔑 Öğretmen şifresi belirle</h3><p class="mut">Bu ekran ${esc(S.settings.teacher || "Barış Öğretmen")} içindir. Bu cihazda öğretmen bölümünü açacak şifreyi belirleyin (en az 4 rakam).</p>
  <input id="vmP1" type="password" inputmode="numeric" autocomplete="new-password" placeholder="Şifre">
  <input id="vmP2" type="password" inputmode="numeric" autocomplete="new-password" placeholder="Şifre (tekrar)" style="margin-top:8px">
- <div class="grid2" style="margin-top:12px"><button class="btn ghost" onclick="closeModal()">Vazgeç</button><button class="btn" onclick="vmPinSet()">Kaydet</button></div>`);
+ <div class="grid2" style="margin-top:12px"><button class="btn ghost" onclick="closeModal()">Vazgeç</button><button class="btn" onclick="vmPinSet()">Kaydet</button></div>
+ <button class="btn ghost sm" style="width:100%;margin-top:8px" onclick="vmRoleOff()">Bu cihaz ${esc(vmGen(S.settings.student || "Mete"))} tableti değil · öğretmen cihazı yap</button>`);
     setTimeout(() => {
       const i = $("#vmP1");
       if (i) i.focus();
