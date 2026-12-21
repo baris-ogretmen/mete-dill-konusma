@@ -7792,11 +7792,12 @@ function worksSummary(list) {
 }
 
 /* ================== v5: SÜRÜM BİLGİSİ ================== */
-const APP_VER = "27.0",
-  APP_DATE = "12 Aralık 2026",
-  APP_LINES = 20494,
-  APP_KB = 1468;
+const APP_VER = "28.0",
+  APP_DATE = "21 Aralık 2026",
+  APP_LINES = 21006,
+  APP_KB = 1493;
 const CHANGELOG = [
+  ["28.0","21 Aralık 2026","Veli modu: Mete'nin tabletine ?veli bağlantısıyla kurulur; veli yalnız oyunları (boyama, oyunlar, okuma, hece oyunu), bu tablette yapılanları, haftalık raporu ve evde destek önerilerini görür. Notlar, ayarlar, ücret takibi, yapay zekâ ve ders yönetimi öğretmen şifresiyle açılır (🔒 2 sn basılı tut). Eşitlemede öğretmenin özel notları, ücret bilgisi ve anahtarlar veli cihazına geçmez."],
   ["27.0","19 Aralık 2026","Hece birleştirme oyunu: paketteki her sayfanın altında QR; okutunca o sayfanın heceleri/kelimeleriyle harfleri sürükleyip birleştirme (hece.html); stüdyoda 🎮 Hece oyunu düğmesi"],
   ["26.0","12 Aralık 2026","Her yazdırılan sayfada büyük ve net sayfa numarası (alt şeritte Sayfa X / Y, sağ üstte numara); Basara kâğıtlarında yalnız kitap sayfası yazıyor (kâğıt sayacı kaldırıldı)"],
   ["25.0","12 Aralık 2026","Haftalık paket 2. ay (5–8. hafta): yeni matematik (bire bir eşle, çok/az/eşit üçlü, örüntü, zar noktası, say ve rakamı bul), robotik (okları Tale-Bot rengine boya, Robi'nin kodunu takip et), satranç yeni taş FİL, dil-konuşma ses avı; veli paketi tamamen ayrı örnekler ve ayrı okuma sayfaları"],
@@ -20477,6 +20478,518 @@ const _hpPdf41=hpPdf;hpPdf=async function(w,who){HP_QRNEXT=hpQrCodes(w,who);retu
 const _hpAy41=hpAy;hpAy=async function(w,who){const a=Math.floor((w-1)/4)*4+1;let L=[];for(let k=a;k<a+4;k++)L=L.concat(hpQrCodes(k,who));HP_QRNEXT=L;return _hpAy41(w,who)};
 function hpOyun(w,who){window.open(`${HP_GAME_URL}#${w}${who==='veli'?'v':'m'}1.${hpLetter(w)}`,'_blank')}
 const _hpUI41=hpUI;hpUI=function(w,who){_hpUI41(w,who);const f=document.querySelector('#hps .hpfoot');if(f&&!f.querySelector('.hg')){const b=document.createElement('button');b.className='w hg';b.style.background='#f97316';b.textContent='🎮 Hece oyunu';b.onclick=()=>hpOyun(w,who);f.insertBefore(b,f.firstChild)}};
+/* ===== v28 · VELİ MODU — Mete'nin tabletinde veli ekranı; öğretmene özel bölümler şifre arkasında =====
+   Bağlantı: …/mete-dill-konusma/?veli  → cihaz "veli cihazı" olarak işaretlenir (bir kez yeter).
+   Veli görür: Mete'nin oyunları (boyama, oyunlar, okuma, hece oyunu), bu tablette yapılanlar, haftalık rapor, evde destek önerileri.
+   Gizli kalır: Notlar, Ayarlar (yapay zekâ anahtarları), ücret takibi, ders yönetimi, kitaplar, paket stüdyosu, yazdırma merkezi, profil.
+   Öğretmen girişi: alttaki 🔒'ye 2 saniye basılı tut → şifre (ilk seferde bu cihaz için belirlenir). */
+const VM_ROL = "mete_cihaz_rol",
+  VM_PIN = "mete_ogr_pin",
+  VM_ACIK = "mete_ogr_acik",
+  VM_GIZ = "mete_ogr_gizlendi";
+const VM_URL = location.href.split("#")[0].split("?")[0] + "?veli";
+(function () {
+  try {
+    if (new URLSearchParams(location.search).has("veli")) localStorage.setItem(VM_ROL, "veli");
+  } catch (e) {}
+})();
+let VM_ILK = false;
+try {
+  VM_ILK = new URLSearchParams(location.search).has("veli") && !localStorage.getItem(VM_PIN);
+} catch (e) {}
+const vmRole = () => {
+  try {
+    return localStorage.getItem(VM_ROL) === "veli";
+  } catch (e) {
+    return false;
+  }
+};
+const vmOpen = () => {
+  try {
+    return sessionStorage.getItem(VM_ACIK) === "1";
+  } catch (e) {
+    return false;
+  }
+};
+const vmLocked = () => vmRole() && !vmOpen();
+const vmHasPin = () => {
+  try {
+    return !!localStorage.getItem(VM_PIN);
+  } catch (e) {
+    return false;
+  }
+};
+async function vmHash(p) {
+  const s = "mete-dk|" + String(p || "").trim();
+  try {
+    const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+    return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
+  } catch (e) {
+    let h = 0;
+    for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0;
+    return "f" + h;
+  }
+}
+/* uygulama 5 dakikadan uzun arka planda kalırsa öğretmen bölümü kendiliğinden kilitlenir */
+document.addEventListener("visibilitychange", () => {
+  try {
+    if (document.hidden) sessionStorage.setItem(VM_GIZ, String(Date.now()));
+    else {
+      const t = +sessionStorage.getItem(VM_GIZ) || 0;
+      sessionStorage.removeItem(VM_GIZ);
+      if (vmRole() && vmOpen() && !(typeof RM !== "undefined" && RM.role) && t && Date.now() - t > 5 * 60 * 1000) vmLock();
+    }
+  } catch (e) {}
+});
+let VM_SON = Date.now();
+["pointerdown", "keydown"].forEach((ev) => document.addEventListener(ev, () => (VM_SON = Date.now()), true));
+setInterval(() => {
+  const rm = typeof RM !== "undefined" && RM.role;
+  if (vmRole() && vmOpen() && !rm && Date.now() - VM_SON > 10 * 60 * 1000) vmLock();
+}, 60000);
+const vmTryGet = () => {
+  try {
+    return JSON.parse(localStorage.getItem("mete_ogr_deneme") || '{"n":0,"t":0}');
+  } catch (e) {
+    return { n: 0, t: 0 };
+  }
+};
+const vmTrySet = (o) => {
+  try {
+    localStorage.setItem("mete_ogr_deneme", JSON.stringify(o));
+  } catch (e) {}
+};
+function vmTeacher() {
+  if (!vmHasPin()) {
+    modal(`<h3>🔑 Öğretmen şifresi belirle</h3><p class="mut">Bu ekran ${esc(S.settings.teacher || "Barış Öğretmen")} içindir. Bu cihazda öğretmen bölümünü açacak şifreyi belirleyin (en az 4 rakam).</p>
+ <input id="vmP1" type="password" inputmode="numeric" autocomplete="new-password" placeholder="Şifre">
+ <input id="vmP2" type="password" inputmode="numeric" autocomplete="new-password" placeholder="Şifre (tekrar)" style="margin-top:8px">
+ <div class="grid2" style="margin-top:12px"><button class="btn ghost" onclick="closeModal()">Vazgeç</button><button class="btn" onclick="vmPinSet()">Kaydet</button></div>`);
+    setTimeout(() => {
+      const i = $("#vmP1");
+      if (i) i.focus();
+    }, 80);
+    return;
+  }
+  modal(`<h3>🔒 Öğretmen girişi</h3><p class="mut">Öğretmen bölümü için şifrenizi yazın.</p>
+ <input id="vmP" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Şifre" onkeydown="if(event.key==='Enter')vmPinCheck()">
+ <div class="grid2" style="margin-top:12px"><button class="btn ghost" onclick="closeModal()">Vazgeç</button><button class="btn" onclick="vmPinCheck()">Aç</button></div>`);
+  setTimeout(() => {
+    const i = $("#vmP");
+    if (i) i.focus();
+  }, 80);
+}
+async function vmPinSet(then) {
+  const a = ($("#vmP1") || {}).value || "",
+    b = ($("#vmP2") || {}).value || "";
+  if (!/^\d{4,}$/.test(a.trim())) return toast("Şifre en az 4 rakam olmalı");
+  if (a.trim() !== b.trim()) return toast("İki şifre aynı değil");
+  try {
+    localStorage.setItem(VM_PIN, await vmHash(a));
+  } catch (e) {
+    return toast("Şifre kaydedilemedi");
+  }
+  closeModal();
+  if (then === "rol") return vmSetDevice(true);
+  if (then === "degis") return toast("🔑 Yeni şifre kaydedildi");
+  if (then === "ilk") return toast("🔑 Şifre kaydedildi · veli ekranı hazır");
+  try {
+    sessionStorage.setItem(VM_ACIK, "1");
+  } catch (e) {}
+  child = null;
+  view = "ana";
+  render();
+  toast("🔓 Şifre kaydedildi · öğretmen bölümü açık");
+}
+async function vmPinCheck() {
+  const tr = vmTryGet();
+  if (Date.now() < tr.t) return toast("Çok fazla deneme · biraz sonra tekrar deneyin");
+  const p = ($("#vmP") || {}).value || "";
+  let ok = false;
+  try {
+    ok = (await vmHash(p)) === localStorage.getItem(VM_PIN);
+  } catch (e) {}
+  if (!ok) {
+    tr.n++;
+    if (tr.n >= 5) {
+      tr.n = 0;
+      tr.t = Date.now() + 60000;
+    }
+    vmTrySet(tr);
+    const i = $("#vmP");
+    if (i) i.value = "";
+    return toast("Şifre yanlış");
+  }
+  vmTrySet({ n: 0, t: 0 });
+  try {
+    sessionStorage.setItem(VM_ACIK, "1");
+  } catch (e) {}
+  closeModal();
+  child = null;
+  view = "ana";
+  render();
+  window.scrollTo(0, 0);
+  toast("🔓 Öğretmen bölümü açık · işin bitince “Veli ekranına dön”");
+}
+/* kilitlenirken öğretmen pencerelerini kapat (tahta, paket stüdyosu, yazdırma merkezi, profil…) */
+function vmWipe() {
+  try {
+    closeModal();
+  } catch (e) {}
+  ["#prm", "#prv", "#hps", "#hpyil", "#hpsy", "#plp", "#anp", "#mlib", "#xfer", "#hkl", "#hkr", "#izl", "#gia"].forEach((k) => {
+    try {
+      const e = $(k);
+      if (e) e.remove();
+    } catch (x) {}
+  });
+  try {
+    if (typeof B !== "undefined" && B.on) closeBoard();
+  } catch (e) {}
+  try {
+    if (typeof RM !== "undefined" && RM.role) rmClose();
+  } catch (e) {}
+}
+function vmLock() {
+  try {
+    sessionStorage.removeItem(VM_ACIK);
+  } catch (e) {}
+  vmWipe();
+  child = null;
+  render();
+  window.scrollTo(0, 0);
+}
+function vmSetDevice(on) {
+  if (on) {
+    if (!vmHasPin()) {
+      modal(`<h3>🔑 Önce öğretmen şifresi</h3><p class="mut">Bu cihaz veli moduna geçince öğretmen bölümüne bu şifreyle dönersiniz (en az 4 rakam).</p>
+ <input id="vmP1" type="password" inputmode="numeric" autocomplete="new-password" placeholder="Şifre">
+ <input id="vmP2" type="password" inputmode="numeric" autocomplete="new-password" placeholder="Şifre (tekrar)" style="margin-top:8px">
+ <div class="grid2" style="margin-top:12px"><button class="btn ghost" onclick="closeModal()">Vazgeç</button><button class="btn" onclick="vmPinSet('rol')">Kaydet ve geç</button></div>`);
+      return;
+    }
+    try {
+      localStorage.setItem(VM_ROL, "veli");
+      sessionStorage.removeItem(VM_ACIK);
+    } catch (e) {}
+    child = null;
+    render();
+    window.scrollTo(0, 0);
+    return toast("👨‍👩‍👦 Bu cihaz artık veli modunda");
+  }
+  modal(`<h3>Veli modunu kapat</h3><p class="mut">Bu cihaz yeniden öğretmen cihazı olur; açılınca tüm bölümler görünür. Mete'nin tabletinde kapatmayın.</p>
+ <div class="grid2" style="margin-top:12px"><button class="btn ghost" onclick="closeModal()">Vazgeç</button><button class="btn" onclick="vmRoleOff()">Kapat</button></div>`);
+}
+function vmRoleOff() {
+  try {
+    localStorage.removeItem(VM_ROL);
+    sessionStorage.removeItem(VM_ACIK);
+  } catch (e) {}
+  closeModal();
+  render();
+  toast("Bu cihaz öğretmen cihazı oldu");
+}
+function vmPinChange() {
+  modal(`<h3>🔑 Yeni öğretmen şifresi</h3><p class="mut">Yeni şifre kaydedilene kadar eski şifre geçerli kalır (en az 4 rakam).</p>
+ <input id="vmP1" type="password" inputmode="numeric" autocomplete="new-password" placeholder="Yeni şifre">
+ <input id="vmP2" type="password" inputmode="numeric" autocomplete="new-password" placeholder="Yeni şifre (tekrar)" style="margin-top:8px">
+ <div class="grid2" style="margin-top:12px"><button class="btn ghost" onclick="closeModal()">Vazgeç</button><button class="btn" onclick="vmPinSet('degis')">Kaydet</button></div>`);
+}
+async function vmCopy() {
+  try {
+    await navigator.clipboard.writeText(VM_URL);
+    toast("📋 Veli bağlantısı kopyalandı");
+  } catch (e) {
+    modal(`<h3>Veli bağlantısı</h3><input value="${esc(VM_URL)}" onclick="this.select()" readonly><button class="btn" style="width:100%;margin-top:10px" onclick="closeModal()">Tamam</button>`);
+  }
+}
+/* 🔒 düğmesi: 2 saniye basılı tutunca öğretmen girişi */
+function vmBindKey() {
+  const b = $("#vmKey");
+  if (!b) return;
+  let h;
+  const st = (e) => {
+    e.preventDefault();
+    b.classList.add("hold");
+    h = setTimeout(() => {
+      b.classList.remove("hold");
+      vmTeacher();
+    }, 2000);
+  };
+  const en = () => {
+    clearTimeout(h);
+    b.classList.remove("hold");
+  };
+  b.addEventListener("pointerdown", st);
+  ["pointerup", "pointerleave", "pointercancel"].forEach((ev) => b.addEventListener(ev, en));
+  b.addEventListener("contextmenu", (e) => e.preventDefault());
+}
+function vmNext() {
+  const t = new Date();
+  t.setHours(0, 0, 0, 0);
+  const wk = weekKey(Date.now());
+  let d = lessonDay(wk);
+  if (d < t) d = lessonDay(addWeeks(wk, 1));
+  return d.toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long" });
+}
+function vmHece() {
+  window.open(HP_GAME_URL, "_blank");
+}
+function vmGen(n) {
+  n = String(n || "Mete");
+  const m = n.match(/[aeıioöuü](?=[^aeıioöuü]*$)/i);
+  const v = (m ? m[0] : "e").toLocaleLowerCase("tr");
+  const k = { a: "ın", ı: "ın", e: "in", i: "in", o: "un", u: "un", ö: "ün", ü: "ün" }[v] || "in";
+  return n + "'" + (/[aeıioöuü]$/i.test(n) ? "n" : "") + k;
+}
+function vmRender() {
+  const st = S.settings,
+    ad = esc(st.student || "Mete"),
+    adn = esc(vmGen(st.student || "Mete"));
+  const days = new Set(sessionsAll().map((s) => dISO(new Date(s.date)))).size;
+  const works = (S.works || []).slice(0, 6);
+  const parts = Math.min(S.parts || 0, PARTS.length);
+  $("#app").innerHTML = `<div class="vm">
+ <header class="vmhd">${avatarHTML(64)}<div><h1>${adn} Öğrenme Köşesi</h1><p>${esc(st.teacher || "Barış Öğretmen")} · Dil, Konuşma ve Okuma Programı</p><span class="vmnext">📅 Sıradaki ders: <b>${esc(vmNext())}</b></span></div></header>
+ <section class="vmsec"><h2>🎮 ${adn} köşesi</h2><div class="vmkid">
+  <button class="k1" onclick="vmKid(()=>byMenu())"><span>🎨</span><b>Boyama</b></button>
+  <button class="k2" onclick="vmKid()"><span>🎮</span><b>Oyunlar</b></button>
+  <button class="k3" onclick="vmKid(()=>kGo('bs_kelime'))"><span>📕</span><b>Okuyalım</b></button>
+  <button class="k4" onclick="vmHece()"><span>🧩</span><b>Hece oyunu</b></button></div>
+  <p class="mut vmsm">Oyundan çıkmak için üstteki 🔒 düğmesine 1–2 saniye basılı tutun.</p></section>
+ <section class="vmsec"><h2>⭐ ${adn} yaptıkları</h2><div class="vmst">
+  <div><b>${S.stars || 0}</b><small>yıldız</small></div><div><b>${parts}/${PARTS.length}</b><small>robot parçası</small></div><div><b>${days}</b><small>çalışma günü</small></div><div><b>${(S.works || []).length}</b><small>yazı ve boyama</small></div></div>
+  ${works.length ? `<div class="vmgal">${works.map((w) => `<figure data-w="${esc(w.id)}"><span>🖼️</span><figcaption>${esc(w.title || "Çalışma")}</figcaption></figure>`).join("")}</div>` : `<p class="mut vmsm">${ad} bu tablette oynadıkça yıldızları ve yaptığı çalışmalar burada görünür.</p>`}</section>
+ <section class="vmsec vmrep" onclick="vmRep()"><div class="vmri">📨</div><div><h2>Haftalık gelişim raporu</h2><p class="mut">Bu tablette yapılan çalışmalar, öğretmenin sizinle paylaştığı notlar ve evde 5 dakikalık plan</p></div><span class="go">›</span></section>
+ <section class="vmsec"><h2>🏠 Evde nasıl destek olabiliriz?</h2><ul class="vmtips">
+  <li><span>⏱️</span>Günde 10–15 dakika yeterli. Kısa ve keyifli tutun; yorulduğunu görünce ara verin.</li>
+  <li><span>🗣️</span>Bir sesi hatalı söylediğinde tekrar ettirmek yerine doğrusunu sakin ve net söyleyin: “Evet, <b>r</b>obot!”</li>
+  <li><span>✏️</span>Çalışma kâğıtlarında yeşil noktadan başlasın: önce parmakla, sonra kalemle üzerinden geçsin; bitince yıldızını boyasın.</li>
+  <li><span>🔤</span>Heceleri birlikte sesli okuyun: önce siz söyleyin, sonra o söylesin.</li>
+  <li><span>⭐</span>Sonucu değil emeğini övün: “Çok dikkatli çalıştın.”</li>
+  <li><span>📱</span>Tablette çalışırken yanında olun; süreyi siz belirleyin.</li></ul></section>
+ ${isApp() ? "" : `<section class="vmsec vmrep" onclick="appInstall()"><div class="vmri">📲</div><div><h2>Ana ekrana ekle</h2><p class="mut">Tablette uygulama gibi tek dokunuşla açılsın.</p></div><span class="go">›</span></section>`}
+ <footer class="vmft"><span>${esc(st.teacher || "Barış Öğretmen")} · baris-ogretmen.github.io/site-1</span><button id="vmKey" class="vmkey" aria-label="Öğretmen girişi" title="Öğretmen">🔒</button></footer></div>`;
+  vmBindKey();
+  (async () => {
+    for (const f of document.querySelectorAll(".vmgal figure")) {
+      try {
+        const d = await idbGet("work:" + f.dataset.w);
+        const src = d && (d.th || d.img);
+        if (src && document.body.contains(f)) f.querySelector("span").outerHTML = `<img src="${src}" alt="">`;
+      } catch (e) {}
+    }
+  })();
+}
+let _vmRepTok = 0;
+async function vmRep(wk) {
+  const wl = weeksList();
+  wk = wk && wl.includes(wk) ? wk : wl[0];
+  modal(`<div class="vmrh"><b>📨 Haftalık gelişim raporu</b><button class="x" onclick="closeModal()">✕</button></div>
+ <select onchange="vmRep(this.value)">${wl.map((w) => `<option value="${w}" ${w === wk ? "selected" : ""}>${esc(weekTitle(w))}</option>`).join("")}</select>
+ <div class="vmrw"><span class="mut">Rapor hazırlanıyor…</span></div>`);
+  $("#modal").classList.add("vmrep-on");
+  const tok = ++_vmRepTok;
+  let inner = "";
+  try {
+    inner = await weekInner(wk, "html");
+  } catch (e) {
+    inner = `<p>Rapor hazırlanamadı.</p>`;
+  }
+  if (tok !== _vmRepTok) return;
+  const box = document.querySelector("#modal .vmrw");
+  if (!box) return;
+  box.innerHTML = `<iframe class="rf vmrf" title="Haftalık rapor"></iframe>`;
+  const f = box.querySelector("iframe");
+  f.onload = () => {
+    try {
+      f.style.height = f.contentDocument.body.scrollHeight + 20 + "px";
+    } catch (e) {}
+  };
+  f.srcdoc = wrapDoc("Rapor", inner, panelScript(wk));
+}
+const _closeModal28 = closeModal;
+closeModal = function () {
+  _closeModal28();
+  try {
+    $("#modal").classList.remove("vmrep-on");
+  } catch (e) {}
+};
+/* veli ekranındayken öğretmen pencereleri açılmaz (çocuk ekranındaki yazdır düğmeleri dahil) */
+["prMerkez", "hpOpen", "hpYil", "openProfile", "openAI", "plPanel", "anOpen", "boardMode", "payCard"].forEach((n) => {
+  try {
+    const f = window[n];
+    if (typeof f !== "function") return;
+    window[n] = function () {
+      if (vmLocked()) {
+        if (n !== "payCard") toast("🔒 Bu bölüm öğretmen içindir");
+        return n === "payCard" ? "" : undefined;
+      }
+      return f.apply(this, arguments);
+    };
+  } catch (e) {}
+});
+/* evde oynanan çalışmalar: her gün ayrı kayıt, "ev" etiketli; öğretmen tarafında ücret takibine girmez */
+function vmKid(fn) {
+  try {
+    const c = S.current;
+    if (c && dISO(new Date(c.date)) !== dISO(new Date())) {
+      c.end = c.end || Date.now();
+      S.sessions.unshift(c);
+      S.current = null;
+    }
+  } catch (e) {}
+  startChild();
+  try {
+    if (S.current && !S.current.ev) {
+      S.current.ev = 1;
+      save();
+    }
+  } catch (e) {}
+  if (fn)
+    setTimeout(() => {
+      try {
+        fn();
+      } catch (e) {}
+    }, 300);
+}
+const _payCard28 = payCard;
+payCard = function () {
+  const all = S.sessions;
+  S.sessions = all.filter((x) => !x.ev);
+  try {
+    return _payCard28.apply(this, arguments);
+  } finally {
+    S.sessions = all;
+  }
+};
+/* veli cihazından eşitleme: tablet öğretmenin ayarlarını/profilini ezmez; özel alanlar gönderilmez */
+const _syncSend28 = syncSend;
+syncSend = async function () {
+  if (!vmRole()) return _syncSend28.apply(this, arguments);
+  if (!RM.conn || !RM.conn.open) return;
+  let keys = [];
+  try {
+    keys = (await idbKeys()).filter((k) => !/^nphoto:/.test(k));
+  } catch (e) {}
+  const st = JSON.parse(JSON.stringify(S));
+  st.mt = 0;
+  delete st.settings.keys;
+  delete st.settings.fee;
+  delete st.pay;
+  st.notebook = (st.notebook || []).filter((n) => n && n.veli);
+  if (st.current && st.current.ev) {
+    st.current.end = st.current.end || Date.now();
+    st.sessions = [st.current].concat(st.sessions || []);
+    st.current = null;
+  }
+  RM.conn.send({ t: "sync", st, keys });
+};
+/* öğretmenden gelen eşitlemede yalnız veliyle paylaşılan notların fotoğrafları istenir */
+const _onSync28 = onSync;
+onSync = function (d) {
+  try {
+    if (vmRole() && d && Array.isArray(d.keys)) {
+      const ok = new Set(((d.st && d.st.notebook) || []).filter((n) => n && n.veli && n.photo).map((n) => "nphoto:" + n.photo));
+      d.keys = d.keys.filter((k) => !/^nphoto:/.test(k) || ok.has(k));
+    }
+  } catch (e) {}
+  return _onSync28.apply(this, arguments);
+};
+const _render28 = render;
+render = function () {
+  const rm = typeof RM !== "undefined" && RM && RM.role;
+  const vm = vmLocked();
+  document.body.classList.toggle("vmode", vm);
+  if (vm && !child) {
+    const p = $("#vmPill");
+    if (p) p.remove();
+    return vmRender();
+  }
+  const r = _render28.apply(this, arguments);
+  try {
+    let p = $("#vmPill");
+    if (vmRole() && vmOpen() && !child && !rm) {
+      if (!p) {
+        p = document.createElement("button");
+        p.id = "vmPill";
+        p.onclick = vmLock;
+        p.textContent = "🔒 Veli ekranına dön";
+        document.body.appendChild(p);
+      }
+    } else if (p) p.remove();
+  } catch (e) {}
+  return r;
+};
+/* veli cihazına eşitlemeyle öğretmenin özel notları, ücret bilgisi ve yapay zekâ anahtarları gelmez
+   (veliyle paylaş işaretli notlar gelir, haftalık raporda görünür) */
+const _ms28 = mergeState;
+mergeState = function (R) {
+  if (!vmRole()) return _ms28.apply(this, arguments);
+  const nb = (S.notebook || []).slice(),
+    keys = S.settings.keys,
+    fee = S.settings.fee,
+    pay = S.pay;
+  const r = _ms28.apply(this, arguments);
+  const ids = new Set(nb.map((n) => n.id));
+  S.notebook = nb
+    .concat((S.notebook || []).filter((n) => n && n.veli && !ids.has(n.id)))
+    .sort((a, b) => new Date(b.date) - new Date(a.date));
+  S.settings.keys = keys;
+  S.settings.fee = fee;
+  S.pay = pay;
+  save();
+  return r;
+};
+/* veli bağlantısı bu cihazda ilk kez açılınca: öğretmen şifresini belirleme (kurulumu yapan öğretmen için) */
+if (VM_ILK)
+  setTimeout(() => {
+    if (!vmLocked() || vmHasPin() || child) return;
+    modal(`<h3>👋 Veli ekranı kuruluyor</h3><p class="mut">Bu cihazı ${esc(S.settings.teacher || "Barış Öğretmen")} kuruyorsa: öğretmen bölümüne dönmek için bir şifre belirleyin (en az 4 rakam). Veliyseniz “Veli ekranına geç”e dokunun.</p>
+ <input id="vmP1" type="password" inputmode="numeric" autocomplete="new-password" placeholder="Öğretmen şifresi">
+ <input id="vmP2" type="password" inputmode="numeric" autocomplete="new-password" placeholder="Şifre (tekrar)" style="margin-top:8px">
+ <div class="grid2" style="margin-top:12px"><button class="btn ghost" onclick="closeModal()">Veli ekranına geç</button><button class="btn" onclick="vmPinSet('ilk')">Şifreyi kaydet</button></div>`);
+  }, 1800);
+/* Ayarlar › Profil ve Cihazlar: veli modu kartı */
+const _vAyar28 = vAyar;
+vAyar = function () {
+  const h = _vAyar28();
+  if (ayarTab !== "profil" && ayarTab !== "cihaz") return h;
+  const card = `<section class="card vmcard"><h3>👨‍👩‍👦 Veli modu · ${esc(vmGen(S.settings.student || "Mete"))} tableti</h3>
+ <p class="mut">Bu bağlantıyla açılan cihazda veli yalnız ${esc(vmGen(S.settings.student || "Mete"))} oyunlarını, haftalık raporu ve evde destek önerilerini görür. Notlar, ayarlar, ücret takibi, yapay zekâ ve ders yönetimi gizli kalır. Öğretmen bölümüne dönmek için alttaki 🔒'ye 2 saniye basılı tutup şifrenizi yazın.</p>
+ <div class="vmlink" onclick="vmCopy()">${esc(VM_URL)}</div>
+ <div class="grid2"><button class="btn" onclick="vmCopy()">📋 Bağlantıyı kopyala</button>${vmRole() ? `<button class="btn" onclick="vmLock()">🔒 Veli ekranına dön</button>` : `<button class="btn ghost" onclick="vmSetDevice(true)">📲 Bu cihazı veli moduna al</button>`}</div>
+ ${vmRole() ? `<p class="mut" style="margin-top:10px">✅ Bu cihaz veli modunda; şu an öğretmen olarak açık.</p><div class="grid2"><button class="btn ghost sm" onclick="vmPinChange()">🔑 Şifreyi değiştir</button><button class="btn ghost sm" onclick="vmSetDevice(false)">Veli modunu kapat</button></div>` : ""}</section>`;
+  const i = h.indexOf("</div>");
+  return i >= 0 ? h.slice(0, i + 6) + card + h.slice(i + 6) : card + h;
+};
+(function () {
+  const s = document.createElement("style");
+  s.textContent = `
+body.vmode #aifab,body.vmode #kumfab{display:none!important}
+.vm{max-width:860px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px calc(24px + env(safe-area-inset-bottom))}
+.vmhd{display:flex;gap:14px;align-items:center;background:linear-gradient(135deg,#6366f1,#ec4899);color:#fff;border-radius:24px;padding:16px;box-shadow:0 8px 24px #6366f133}
+.vmhd .av{flex:none;border:3px solid #fff8}.vmhd h1{margin:0;font-size:clamp(20px,3.4vw,28px);line-height:1.2}.vmhd p{margin:2px 0 6px;opacity:.9;font-size:14px}
+.vmnext{display:inline-block;background:#fff3;border-radius:999px;padding:4px 12px;font-size:14px}
+.vmsec{background:#fff;border-radius:22px;padding:14px 16px;margin-top:14px;box-shadow:0 2px 10px #0001}.vmsec h2{margin:0 0 10px;font-size:19px}
+.vmkid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.vmkid button{border:0;border-radius:22px;padding:16px 6px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;box-shadow:0 5px 0 #0002;font-size:17px}
+.vmkid button:active{transform:scale(.96)}.vmkid span{font-size:clamp(40px,6vw,56px);line-height:1}
+.vmkid .k1{background:linear-gradient(135deg,#ec4899,#f97316)}.vmkid .k2{background:linear-gradient(135deg,#8b5cf6,#6366f1)}.vmkid .k3{background:linear-gradient(135deg,#f97316,#eab308)}.vmkid .k4{background:linear-gradient(135deg,#0ea5e9,#22c55e)}
+.vmsm{margin:10px 0 0;font-size:13px}
+.vmst{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}.vmst div{background:#f8fafc;border-radius:16px;padding:10px 4px}.vmst b{display:block;font-size:24px;color:#4f46e5}.vmst small{color:#64748b;font-weight:700}
+.vmgal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.vmgal figure{margin:0;background:#f8fafc;border-radius:14px;overflow:hidden;text-align:center}.vmgal img,.vmgal span{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;font-size:32px;line-height:2.6}.vmgal figcaption{font-size:12px;padding:4px;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vmrep{display:flex;align-items:center;gap:12px;cursor:pointer}.vmrep h2{margin:0}.vmrep p{margin:2px 0 0}.vmrep .go{margin-left:auto;font-size:28px;color:#6366f1}.vmri{font-size:34px}
+body.vmode .hkfoot{display:none!important}
+.vmtips{list-style:none;margin:0;padding:0;display:grid;gap:8px}.vmtips li{display:flex;gap:10px;align-items:flex-start;background:#f8fafc;border-radius:14px;padding:10px 12px;font-size:15px;line-height:1.45}.vmtips span{font-size:20px;flex:none}
+.vmft{display:flex;justify-content:space-between;align-items:center;margin-top:16px;color:#94a3b8;font-size:12px;gap:8px}
+.vmkey{border:0;background:#f1f5f9;color:#94a3b8;border-radius:50%;width:40px;height:40px;font-size:17px;cursor:pointer;flex:none;transition:background .2s,transform .2s;touch-action:none;user-select:none;-webkit-user-select:none}.vmkey.hold{background:#c7d2fe;transform:scale(1.15)}
+#vmPill{position:fixed;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:150;border:0;border-radius:999px;padding:8px 16px;font-weight:800;font-size:14px;background:#0f172a;color:#fff;box-shadow:0 6px 18px #0004;cursor:pointer}
+.vmcard .vmlink{background:#eef2ff;color:#3730a3;border-radius:12px;padding:8px 10px;font-weight:700;word-break:break-all;margin:8px 0;cursor:pointer;font-size:14px}
+#modal.vmrep-on .mbox{width:min(900px,96vw);max-width:96vw;max-height:92vh;overflow:auto}
+.vmrh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:19px;margin-bottom:8px}.vmrh .x{border:0;background:#f1f5f9;border-radius:50%;width:38px;height:38px;font-size:16px;cursor:pointer}
+.vmrw{margin-top:10px}.vmrf{width:100%;border:0;min-height:300px}
+@media (max-width:600px){.vmkid,.vmst{grid-template-columns:repeat(2,1fr)}.vmhd{flex-direction:column;text-align:center}}`;
+  document.head.appendChild(s);
+})();
 (function boot() {
   const q = new URLSearchParams(location.search);
   const t = q.get("tahta");
