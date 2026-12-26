@@ -7792,11 +7792,12 @@ function worksSummary(list) {
 }
 
 /* ================== v5: SÜRÜM BİLGİSİ ================== */
-const APP_VER = "29.0",
+const APP_VER = "30.0",
   APP_DATE = "26 Aralık 2026",
-  APP_LINES = 21074,
+  APP_LINES = 21080,
   APP_KB = 1505;
 const CHANGELOG = [
+  ["30.0","26 Aralık 2026","Veli ekranına (tablet) 🔤 Kapalı hece düğmesi: çor, kür, tak oyunu tek dokunuşla"],
   ["29.0","26 Aralık 2026","Kapalı hece paketi (çor, kür, tak…): resimsiz, her Basara dersi için 4 sayfa, çocuk ve veli ayrı, ölçüm sayfası ve QR ile oyunu (kapali-hece.html); 9. haftadan sonra her pakete 2 kapalı hece sayfası; yıl sonu matematiğine resimle çıkarma"],
   ["28.0","21 Aralık 2026","Veli modu: Mete'nin tabletine ?veli bağlantısıyla kurulur; veli yalnız oyunları (boyama, oyunlar, okuma, hece oyunu), bu tablette yapılanları, haftalık raporu ve evde destek önerilerini görür. Notlar, ayarlar, ücret takibi, yapay zekâ ve ders yönetimi öğretmen şifresiyle açılır (🔒 2 sn basılı tut). Eşitlemede öğretmenin özel notları, ücret bilgisi ve anahtarlar veli cihazına geçmez."],
   ["27.0","19 Aralık 2026","Hece birleştirme oyunu: paketteki her sayfanın altında QR; okutunca o sayfanın heceleri/kelimeleriyle harfleri sürükleyip birleştirme (hece.html); stüdyoda 🎮 Hece oyunu düğmesi"],
@@ -20736,6 +20737,10 @@ function vmNext() {
 function vmHece() {
   window.open(HP_GAME_URL, "_blank");
 }
+/* v30: tablette kapalı hece oyununa doğrudan düğme (#v = ilk açılışta veli paketi) */
+function vmKapali() {
+  window.open(KV_URL + "#v", "_blank");
+}
 function vmGen(n) {
   n = String(n || "Mete");
   const m = n.match(/[aeıioöuü](?=[^aeıioöuü]*$)/i);
@@ -20756,7 +20761,8 @@ function vmRender() {
   <button class="k1" onclick="vmKid(()=>byMenu())"><span>🎨</span><b>Boyama</b></button>
   <button class="k2" onclick="vmKid()"><span>🎮</span><b>Oyunlar</b></button>
   <button class="k3" onclick="vmKid(()=>kGo('bs_kelime'))"><span>📕</span><b>Okuyalım</b></button>
-  <button class="k4" onclick="vmHece()"><span>🧩</span><b>Hece oyunu</b></button></div>
+  <button class="k4" onclick="vmHece()"><span>🧩</span><b>Hece oyunu</b></button>
+  <button class="k5" onclick="vmKapali()"><span>🔤</span><b>Kapalı hece</b></button></div>
   <p class="mut vmsm">Oyundan çıkmak için üstteki 🔒 düğmesine 1–2 saniye basılı tutun.</p></section>
  <section class="vmsec"><h2>⭐ ${adn} yaptıkları</h2><div class="vmst">
   <div><b>${S.stars || 0}</b><small>yıldız</small></div><div><b>${parts}/${PARTS.length}</b><small>robot parçası</small></div><div><b>${days}</b><small>çalışma günü</small></div><div><b>${(S.works || []).length}</b><small>yazı ve boyama</small></div></div>
@@ -20973,9 +20979,9 @@ body.vmode #aifab,body.vmode #kumfab{display:none!important}
 .vmhd .av{flex:none;border:3px solid #fff8}.vmhd h1{margin:0;font-size:clamp(20px,3.4vw,28px);line-height:1.2}.vmhd p{margin:2px 0 6px;opacity:.9;font-size:14px}
 .vmnext{display:inline-block;background:#fff3;border-radius:999px;padding:4px 12px;font-size:14px}
 .vmsec{background:#fff;border-radius:22px;padding:14px 16px;margin-top:14px;box-shadow:0 2px 10px #0001}.vmsec h2{margin:0 0 10px;font-size:19px}
-.vmkid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.vmkid button{border:0;border-radius:22px;padding:16px 6px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;box-shadow:0 5px 0 #0002;font-size:17px}
+.vmkid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.vmkid button{border:0;border-radius:22px;padding:16px 6px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;box-shadow:0 5px 0 #0002;font-size:17px}
 .vmkid button:active{transform:scale(.96)}.vmkid span{font-size:clamp(40px,6vw,56px);line-height:1}
-.vmkid .k1{background:linear-gradient(135deg,#ec4899,#f97316)}.vmkid .k2{background:linear-gradient(135deg,#8b5cf6,#6366f1)}.vmkid .k3{background:linear-gradient(135deg,#f97316,#eab308)}.vmkid .k4{background:linear-gradient(135deg,#0ea5e9,#22c55e)}
+.vmkid .k1{background:linear-gradient(135deg,#ec4899,#f97316)}.vmkid .k2{background:linear-gradient(135deg,#8b5cf6,#6366f1)}.vmkid .k3{background:linear-gradient(135deg,#f97316,#eab308)}.vmkid .k4{background:linear-gradient(135deg,#0ea5e9,#22c55e)}.vmkid .k5{background:linear-gradient(135deg,#14b8a6,#0f766e)}
 .vmsm{margin:10px 0 0;font-size:13px}
 .vmst{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}.vmst div{background:#f8fafc;border-radius:16px;padding:10px 4px}.vmst b{display:block;font-size:24px;color:#4f46e5}.vmst small{color:#64748b;font-weight:700}
 .vmgal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.vmgal figure{margin:0;background:#f8fafc;border-radius:14px;overflow:hidden;text-align:center}.vmgal img,.vmgal span{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;font-size:32px;line-height:2.6}.vmgal figcaption{font-size:12px;padding:4px;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -20989,7 +20995,7 @@ body.vmode .hkfoot{display:none!important}
 #modal.vmrep-on .mbox{width:min(900px,96vw);max-width:96vw;max-height:92vh;overflow:auto}
 .vmrh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:19px;margin-bottom:8px}.vmrh .x{border:0;background:#f1f5f9;border-radius:50%;width:38px;height:38px;font-size:16px;cursor:pointer}
 .vmrw{margin-top:10px}.vmrf{width:100%;border:0;min-height:300px}
-@media (max-width:600px){.vmkid,.vmst{grid-template-columns:repeat(2,1fr)}.vmhd{flex-direction:column;text-align:center}}`;
+@media (max-width:600px){.vmkid,.vmst{grid-template-columns:repeat(2,1fr)}.vmkid .k5{grid-column:span 2}.vmhd{flex-direction:column;text-align:center}}`;
   document.head.appendChild(s);
 })();
 /* ===== v29 · KAPALI HECE PAKETİ (çor, kür, tak…) — RESİMSİZ. Heceler Basara 2'nin o dersinden alınır. =====

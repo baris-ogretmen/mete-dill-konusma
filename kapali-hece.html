@@ -67,5 +67,5 @@ function drag(t){t.addEventListener('pointerdown',e=>{if(lock||t.parentElement.c
  const m=v=>{const a=v.clientX-X,b=v.clientY-Y;if(Math.abs(a)+Math.abs(b)>8)mv=true;t.style.transform=`translate(${a}px,${b}px) scale(1.06)`},u=v=>{t.removeEventListener('pointermove',m);t.removeEventListener('pointerup',u);t.removeEventListener('pointercancel',u);t.classList.remove('drag');t.style.transform='';const fr=[...document.querySelectorAll('.slot')].filter(x=>!x.firstChild);let s=fr[0];
   if(mv){s=null;let bd=170;fr.forEach(x=>{const r=x.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-v.clientX,r.top+r.height/2-v.clientY);if(d<bd){bd=d;s=x}})}if(s&&v.type!=='pointercancel')place(t,s)};
  t.addEventListener('pointermove',m);t.addEventListener('pointerup',u);t.addEventListener('pointercancel',u)})}
-window.addEventListener('hashchange',()=>{hash();start()});{const s=get('kh_st',null);if(s&&D[s.d+s.k])ST=s}hash();start();
+window.addEventListener('hashchange',()=>{hash();start()});{const s=get('kh_st',null);if(s&&D[s.d+s.k])ST=s;else if(location.hash==='#v')ST.k='v'}hash();start();
 </script></body></html>
