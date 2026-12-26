@@ -7792,11 +7792,12 @@ function worksSummary(list) {
 }
 
 /* ================== v5: SÜRÜM BİLGİSİ ================== */
-const APP_VER = "30.0",
+const APP_VER = "31.0",
   APP_DATE = "26 Aralık 2026",
-  APP_LINES = 21080,
+  APP_LINES = 21086,
   APP_KB = 1505;
 const CHANGELOG = [
+  ["31.0","26 Aralık 2026","Ana sayfanın en üstünde üç büyük düğme: Hece birleştir, Kapalı hece, Üzerinden geç yaz"],
   ["30.0","26 Aralık 2026","Veli ekranına (tablet) 🔤 Kapalı hece düğmesi: çor, kür, tak oyunu tek dokunuşla"],
   ["29.0","26 Aralık 2026","Kapalı hece paketi (çor, kür, tak…): resimsiz, her Basara dersi için 4 sayfa, çocuk ve veli ayrı, ölçüm sayfası ve QR ile oyunu (kapali-hece.html); 9. haftadan sonra her pakete 2 kapalı hece sayfası; yıl sonu matematiğine resimle çıkarma"],
   ["28.0","21 Aralık 2026","Veli modu: Mete'nin tabletine ?veli bağlantısıyla kurulur; veli yalnız oyunları (boyama, oyunlar, okuma, hece oyunu), bu tablette yapılanları, haftalık raporu ve evde destek önerilerini görür. Notlar, ayarlar, ücret takibi, yapay zekâ ve ders yönetimi öğretmen şifresiyle açılır (🔒 2 sn basılı tut). Eşitlemede öğretmenin özel notları, ücret bilgisi ve anahtarlar veli cihazına geçmez."],
@@ -21062,6 +21063,11 @@ function hpCik(n,seed){const r=hpRng(seed*7+n*3+2),P=hpFrame('#16a34a','➕ MATE
 const _hpMat42=hpMat;hpMat=function(t,n,sd){return t==='ciksembol'?hpCik(n,sd):_hpMat42(t,n,sd)};
 /* Çalışma Kâğıdı Merkezi */
 const _PR_CAT42=PR_CAT;PR_CAT=function(){const a=_PR_CAT42();const it=[];for(let d=1;d<=21;d++)['mete','veli'].forEach(who=>it.push({id:`kv${d}${who[0]}`,n:`${d}. ders · “${KZ2_L[d-1]}” · ${who==='veli'?'veli':'çocuk'} (4 sayfa)`,f:async()=>{await izFont();for(let p=1;p<=4;p++)PR.cap.push({bg:kvPage(d,who,p),title:`Kapalı hece · ${d}. ders · ${KV_AD[p]}`})}}));a.splice(1,0,{k:'kv',i:'🧩',n:'Kapalı hece · resimsiz (çor, kür, tak…)',c:'#0f766e',items:it});return a};
+
+/* ===== v31 · Ana sayfanın en üstünde üç büyük düğme: hece oyunu, kapalı hece, üzerinden geç yaz ===== */
+function hzOpen(k){if(k==='yaz')return izLib2();window.open(k==='kapali'?KV_URL:HP_GAME_URL,'_blank')}
+const _vAna43=vAna;vAna=function(){return `<section class="card hzcard"><button class="z1" onclick="hzOpen('hece')"><span>🧩</span><b>Hece birleştir</b><small>a + k = ak</small></button><button class="z2" onclick="hzOpen('kapali')"><span>🔤</span><b>Kapalı hece</b><small>çor, kür, tak · resimsiz</small></button><button class="z3" onclick="hzOpen('yaz')"><span>✏️</span><b>Üzerinden geç, yaz</b><small>Basara · tahtada</small></button></section>`+_vAna43()};
+(function(){const s=document.createElement('style');s.textContent=`.hzcard{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px!important}.hzcard button{border:0;border-radius:20px;padding:14px 6px;color:#fff;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;box-shadow:0 5px 0 #0002;font-family:inherit}.hzcard span{font-size:clamp(34px,5vw,50px);line-height:1}.hzcard b{font-size:clamp(14px,2vw,20px);line-height:1.15;text-align:center}.hzcard small{font-weight:700;opacity:.92;text-align:center;font-size:clamp(11px,1.4vw,14px)}.hzcard .z1{background:linear-gradient(135deg,#0ea5e9,#16a34a)}.hzcard .z2{background:linear-gradient(135deg,#14b8a6,#0f766e)}.hzcard .z3{background:linear-gradient(135deg,#f97316,#dc2626)}`;document.head.appendChild(s)})();
 
 (function boot() {
   const q = new URLSearchParams(location.search);
