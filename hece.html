@@ -43,16 +43,22 @@ html,body{margin:0;height:100%;background:linear-gradient(160deg,#f5f3ff,#ecfeff
 .grid small{display:block;font-size:10px;color:var(--mut);font-weight:700}
 .lvl{display:flex;gap:8px;justify-content:center;margin-top:12px}.lvl button{border:0;border-radius:12px;padding:8px 12px;background:#f1f5f9;font-weight:800;cursor:pointer}.lvl button.on{background:#dcfce7}
 /* v2: uygulama içinde açılınca 🏠 gizli (üstte Geri var); kısa ekranda yazılar üst üste binmez */
+
+/* v33: hiçbir ekran kendiliğinden geçmez; Önceki / İleri, Dinle, Yavaş, Tekrar, 3 kez söyle */
+#res{font-family:"Andika",sans-serif;font-size:min(30vh,26vw);line-height:1.12;background:#fff;border-radius:34px;padding:0 6vw;box-shadow:0 8px 0 #86efac;white-space:nowrap}#res,#big{padding-bottom:.13em!important}#res span{transition:transform .25s,background .25s;display:inline-block;border-radius:18px}#res .p0{color:#1e293b}#res .p1{color:#dc2626}#res .p2{color:#2563eb}#res .p3{color:#0f766e}#res .on{background:#fde68a;transform:scale(1.1)}
+#st3{display:flex;gap:10px;align-items:center;font-weight:800;color:#475569;font-size:clamp(15px,2.3vw,21px)}#st3 button{border:0;background:none;font-size:min(8vh,46px);line-height:1;filter:grayscale(1);opacity:.35;cursor:pointer;padding:2px 4px}#st3 button.f{filter:none;opacity:1}
+#bot{align-items:center}#bot .nv{background:#4f46e5!important;color:#fff;box-shadow:0 4px 0 #312e81}#bot .nv.gc{background:#94a3b8!important;box-shadow:0 4px 0 #64748b}#bot button:disabled{opacity:.35}
+@media(max-height:400px){#res{font-size:24vh!important}#st3 button{font-size:22px}#st3{font-size:14px}#stage{gap:4px!important}}@media(min-width:900px) and (max-height:560px){#bot button{padding:11px 18px!important;font-size:19px!important}}.ib.pw{min-width:0;padding:0 14px;font-size:clamp(14px,1.9vw,18px);font-weight:900;white-space:nowrap}@media(max-width:700px){.ib.pw span{display:none}#bot button{padding:10px 12px!important;font-size:15px!important}}
 .ic .ev{display:none}body{display:flex;flex-direction:column}#top,#ptitle,#dots,#site,#bot{flex:none}#stage{flex:1;height:auto;min-height:0;gap:1.6vh}#emo:empty,#model:empty{display:none}#site,#bot{position:static}#bot{padding:6px 10px 10px}#emo{font-size:clamp(34px,12vh,120px)}#model{font-size:clamp(28px,8vh,80px)}#slots,#tray{min-height:0}.slot,.tile{height:min(clamp(54px,18vh,175px),22vw);min-width:min(clamp(64px,18vh,170px),20vw)}.tile{font-size:min(clamp(38px,12.5vh,120px),13vw)}
 @media (max-height:560px){#top{padding:4px 12px}.ib{height:42px;min-width:44px;font-size:18px}#pg small{font-size:12px}#pgn{font-size:20px!important}#ptitle{display:none}#site{display:none}#bot button{padding:7px 14px;font-size:15px}}
 </style><script>if(window.self!==window.top&&(()=>{try{return !!parent.document.getElementById('oyn')}catch(e){return false}})())document.documentElement.classList.add('ic')</script></head><body>
-<div id="top"><button class="ib ev" onclick="location.href='./'" aria-label="Ana ekran">🏠</button><button class="ib" onclick="openMenu()" aria-label="Sayfa seç">☰</button><button class="ib" onclick="step(-1)" aria-label="Önceki sayfa">◀</button>
-<div id="pg"><b id="pgn">Sayfa 1</b><small id="pgs"></small></div><button class="ib" onclick="step(1)" aria-label="Sonraki sayfa">▶</button></div>
+<div id="top"><button class="ib ev" onclick="location.href='./'" aria-label="Ana ekran">🏠</button><button class="ib" onclick="openMenu()" aria-label="Sayfa seç">☰</button><button class="ib pw" onclick="step(-1)" aria-label="Önceki sayfa">◀ <span>Sayfa</span></button>
+<div id="pg"><b id="pgn">Sayfa 1</b><small id="pgs"></small></div><button class="ib pw" onclick="step(1)" aria-label="Sonraki sayfa"><span>Sayfa</span> ▶</button></div>
 <div id="ptitle" style="text-align:center;color:#94a3b8;font-weight:700;font-size:14px;margin:-4px 0 6px"></div><div id="dots"></div>
-<div id="stage"><div id="ins"></div><div id="emo"></div><div id="model"></div><div id="slots"></div><div id="tray"></div></div>
+<div id="stage"><div id="ins"></div><div id="emo"></div><div id="model"></div><div id="slots"></div><div id="tray"></div><div id="son" style="display:contents"></div></div>
 <div id="site">baris-ogretmen.github.io/site-1</div>
-<div id="bot"><button onclick="sayCur()">🔊 Dinle</button><button id="hb" onclick="togHint()">💡 İpucu</button><button onclick="skip()">⏭ Geç</button></div>
-<div id="win"><div class="card"><div class="big">⭐</div><h2 id="wt">Sayfa bitti!</h2><p id="wp"></p><button class="go" onclick="again()">↺ Tekrar</button><button class="go" id="wn" onclick="step(1)">Sonraki sayfa ▶</button></div></div>
+<div id="bot"></div>
+<div id="win"><div class="card"><div class="big">⭐</div><h2 id="wt">Sayfa bitti!</h2><p id="wp"></p><button class="go" onclick="document.getElementById('win').style.display='none';si=steps.length-1;render()">⬅ Geri dön</button><button class="go" onclick="again()">↺ Baştan</button><button class="go" id="wn" onclick="step(1)">Sonraki sayfa ▶</button></div></div>
 <div id="menu"><div class="card"><h2>Hangi sayfadasın?</h2><p style="color:#64748b;font-weight:700;margin:0">Kâğıttaki “Sayfa” numarasına dokun.</p><div class="tabs" id="mt"></div><div class="grid" id="mg"></div>
 <div class="lvl"><span style="font-weight:800;align-self:center">Harf kartları:</span><button id="l0" onclick="setLvl(0)">Yalnız gerekenler</button><button id="l1" onclick="setLvl(1)">+1 fazla harf</button></div>
 <p><button class="go" onclick="closeMenu()">Kapat</button></p><p><a href="kapali-hece.html" style="font-weight:800;color:#0f766e">🧩 Kapalı hece oyunu (resimsiz) →</a></p></div></div>
@@ -85,8 +91,9 @@ function render(){const P=pages(ST.w,ST.k)[ST.i-1];const n=monthNo(ST.w,ST.k,ST.
  location.replace('#'+ST.w+ST.k+ST.i+(P?'.'+encodeURIComponent(P.L):''));save();document.getElementById('ptitle').textContent=P?'Kâğıtta: '+P.t:'';
  document.getElementById('dots').innerHTML=steps.map((s,i)=>`<i class="${i<si?'d':i===si?'c':''}"></i>`).join('');
  const S=steps[si];const sl=document.getElementById('slots'),tr=document.getElementById('tray');sl.className='';
- if(!S){sl.innerHTML='';tr.innerHTML='';return}
- const wl=low(S.word),e=D._e[wl]||'';
+ if(!S){sl.innerHTML='';tr.innerHTML='';return}T0=Date.now();slStop();
+ if(S.done)return bitti(S);document.getElementById('son').innerHTML='';sl.style.display=tr.style.display='';altBar(false);
+ const wl=low(S.word),e='';
  document.getElementById('emo').textContent=S.kind==='hece'||(S.target===S.word&&[...S.word].length>=3)?e:'';
  document.getElementById('ins').textContent=S.kind==='harf'?'Harfleri sırayla kutulara taşı, birleştir!':'Heceleri birleştir, kelimeyi oku!';
  document.getElementById('model').textContent=hint?S.target:'';
@@ -102,17 +109,27 @@ function place(tile,slot){const S=steps[si];const need=S.parts[+slot.dataset.i];
  if(tile.dataset.t!==need||!prev){tile.classList.add('shake');setTimeout(()=>tile.classList.remove('shake'),420);ding(220,.15);return false}
  tile.style.cssText='';tile.classList.remove('drag');slot.appendChild(tile);slot.classList.add('full');tile.classList.add('pop');ding(520+ +slot.dataset.i*120);
  if(!nextSlot())setTimeout(complete,250);return true}
-function complete(){const S=steps[si];const sl=document.getElementById('slots');sl.classList.add('done');document.getElementById('model').textContent=S.target;say(S.target);
- if(S.kind==='hece'){const e=D._e[low(S.word)];if(e){const em=document.getElementById('emo');em.textContent=e;em.classList.remove('pop');void em.offsetWidth;em.classList.add('pop')}}
- TM=setTimeout(()=>{si++;if(si>=steps.length)win();else render()},S.kind==='hece'?1700:1300)}
+/* v33 ortak: birleşen hece ekranda kalır, üstünde konuşulur */
+let SLT=[];function slStop(){SLT.forEach(clearTimeout);SLT=[]}
+function parcaHTML(pr){return pr.map((x,i)=>`<span class="p${i%4}">${x}</span>`).join('')}
+function yavas(pr,w){slStop();try{speechSynthesis.cancel()}catch(e){}const S=[...document.querySelectorAll('#res span')];S.forEach(e=>e.classList.remove('on'));pr.forEach((x,i)=>SLT.push(setTimeout(()=>{S.forEach(e=>e.classList.remove('on'));if(S[i])S[i].classList.add('on');if([...x].length>1)say(x)},i*1100)));SLT.push(setTimeout(()=>{S.forEach(e=>e.classList.add('on'));say(w)},pr.length*1100));SLT.push(setTimeout(()=>S.forEach(e=>e.classList.remove('on')),pr.length*1100+1500))}
+function uc(q){return `<div id="st3">3 kez söyleyelim ${[0,1,2].map(i=>`<button class="${i<(q.say||0)?'f':''}" onclick="ucBas(${i})" aria-label="${i+1}. kez">⭐</button>`).join('')}</div>`}
+let T0=0;const $i=x=>document.getElementById(x);
+function ucBas(i){const q=steps[si];q.say=q.say===i+1?i:i+1;render()}
+function altBar(b){$i('bot').innerHTML=`<button class="nv" onclick="geri()" ${si?'':'disabled'}>⬅ Önceki</button><button onclick="sayCur()">🔊 Dinle</button>`+(b?`<button onclick="yavas(steps[si].parts,steps[si].target)">🐢 Yavaş</button><button onclick="steps[si].done=0;steps[si].pic=0;render()">🔁 Tekrar birleştir</button>${D._e[low(steps[si].word)]&&steps[si].target===steps[si].word&&[...steps[si].word].length>2?`<button onclick="steps[si].pic=!steps[si].pic;render()">🖼️ Resim</button>`:''}`:`<button id="hb" class="${hint?'on':''}" onclick="togHint()">💡 İpucu</button>`)+`<button class="nv ${b?'':'gc'}" onclick="ileri()">${b?'İleri ➡':'Geç ⏭'}</button>`}
+function bitti(S){$i('slots').innerHTML=$i('tray').innerHTML='';$i('slots').style.display=$i('tray').style.display='none';$i('model').textContent='';$i('emo').textContent=S.pic?D._e[low(S.word)]:'';$i('ins').textContent='Birleşti! Birlikte okuyalım';$i('son').innerHTML=`<div id="res" style="font-size:min(${S.pic?20:30}vh,${Math.min(26,112/[...S.target].length)}vw)">${S.parts.map((x,i)=>`<span class="p${S.kind==='harf'?(V.includes(x)?1:2):(i%2?2:1)}">${x}</span>`).join('')}</div>${uc(S)}`;altBar(true)}
+function geri(){if(si>0){clearTimeout(TM);si--;render()}}
+function ileri(){if(Date.now()-T0<350)return;clearTimeout(TM);si++;if(si>=steps.length)win();else render()}
+function complete(){const S=steps[si];$i('slots').classList.add('done');TM=setTimeout(()=>{S.done=1;if(steps[si]===S)render()},450)}
+document.addEventListener('keydown',e=>{if($i('win').style.display==='flex'||$i('menu').style.display==='flex')return;if(e.key==='ArrowRight')ileri();if(e.key==='ArrowLeft')geri()});
 function win(){markDone();ding(523,.15);setTimeout(()=>ding(659,.15),150);setTimeout(()=>ding(784,.3),300);const n=monthNo(ST.w,ST.k,ST.i);document.getElementById('wt').textContent=`Sayfa ${n} bitti! Aferin!`;
  const nx=nextPage();document.getElementById('wn').style.display=nx?'':'none';if(nx)document.getElementById('wn').textContent=`Sonraki sayfa ▶ (Sayfa ${monthNo(nx.w,nx.k,nx.i)})`;
- document.getElementById('wp').textContent=`${steps.length} birleştirme yaptın.`;document.getElementById('win').style.display='flex';say('Aferin!')}
+ document.getElementById('wp').textContent=`${steps.filter(s=>s.done).length} / ${steps.length} birleştirme yaptın.`;document.getElementById('win').style.display='flex';say('Aferin!')}
 function again(){document.getElementById('win').style.display='none';build();render()}
 function nextPage(d=1){let {w,k,i}=ST;i+=d;if(i<1){w--;if(w<1)return null;i=pages(w,k).length}else if(i>pages(w,k).length){w++;i=1;if(!pages(w,k).length)return null}return {w,k,i}}
 function step(d){const n=nextPage(d);document.getElementById('win').style.display='none';if(!n)return;ST=n;build();render()}
 function sayCur(){const S=steps[si];if(S)say(S.target)}
-function togHint(){hint=!hint;document.getElementById('hb').classList.toggle('on',hint);render()}
+function togHint(){hint=!hint;render()}
 function skip(){clearTimeout(TM);si++;if(si>=steps.length)win();else render()}
 function drag(t){let sx,sy,ox,oy,moved=false;
  t.addEventListener('pointerdown',e=>{if(t.parentElement.classList.contains('slot'))return;t.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;moved=false;t.classList.add('drag');
@@ -133,5 +150,5 @@ function drawMenu(){const T=[];months().forEach(a=>['m','v'].forEach(k=>T.push(`
  document.getElementById('mg').innerHTML=html;['l0','l1'].forEach((id,i)=>document.getElementById(id).classList.toggle('on',lvl===i))}
 function setLvl(v){lvl=v;save();drawMenu();render()}
 window.addEventListener('hashchange',()=>{parseHash();build();render()});
-parseHash();if(!pages(ST.w,ST.k).length)ST={w:1,k:'m',i:1};document.getElementById('hb').classList.toggle('on',hint);build();render();
+parseHash();if(!pages(ST.w,ST.k).length)ST={w:1,k:'m',i:1};build();render();
 </script></body></html>
