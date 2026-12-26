@@ -7792,7 +7792,7 @@ function worksSummary(list) {
 }
 
 /* ================== v5: SÜRÜM BİLGİSİ ================== */
-const APP_VER = "33.0",
+const APP_VER = "34.0",
   APP_DATE = "26 Aralık 2026",
   APP_LINES = 21097,
   APP_KB = 1505;
@@ -19011,7 +19011,7 @@ async function prCapture(fn){const snd=S.settings.sound;S.settings.sound=false;P
 /* ---- A4 sayfa: başlık bandı + içerik + renkli etiket ---- */
 async function prCompose(src,title,n,N){const W=1240,H=1754;const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,W,H);
  const gr=g.createLinearGradient(0,0,W,0);gr.addColorStop(0,'#6366f1');gr.addColorStop(1,'#ec4899');g.fillStyle=gr;g.fillRect(0,0,W,14);
- g.fillStyle='#334155';g.font=`700 26px ${PRF}`;g.textBaseline='middle';g.textAlign='left';g.fillText(`👤 ${prName()}`,48,52);g.textAlign='center';g.fillStyle='#4f46e5';g.font=`800 28px ${PRF}`;g.fillText(title||'Çalışma Kağıdı',W/2,52);g.textAlign='right';g.fillStyle='#64748b';g.font=`600 24px ${PRF}`;g.fillText(new Date().toLocaleDateString('tr-TR'),W-48,52);
+ g.fillStyle='#334155';g.font=`700 26px ${PRF}`;g.textBaseline='middle';g.textAlign='left';g.fillText(`👤 ${prName()}`,48,52);g.textAlign='center';g.fillStyle='#4f46e5';{const nw=g.measureText(`👤 ${prName()}`).width,bx=70+nw,ex=W-262,tt=title||'Çalışma Kağıdı';let z=28;do{g.font=`800 ${z}px ${PRF}`;z--}while(g.measureText(tt).width>ex-bx&&z>14);const hw=g.measureText(tt).width/2,cx=Math.min(ex-hw,Math.max(bx+hw,W/2));g.fillText(tt,cx,52)}g.textAlign='right';g.fillStyle='#64748b';g.font=`600 24px ${PRF}`;g.fillText(new Date().toLocaleDateString('tr-TR'),W-48,52);
  g.strokeStyle='#e2e8f0';g.lineWidth=2;g.beginPath();g.moveTo(48,84);g.lineTo(W-48,84);g.stroke();
  const img=typeof src==='string'?await prImg(src):src;const top=96,bot=H-150,aw=W-80,ah=bot-top;if(img){const iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;const s=Math.min(aw/iw,ah/ih);const w=iw*s,h=ih*s;g.drawImage(img,(W-w)/2,top+(ah-h)/2,w,h)}
  const fy=H-118,fw=W-120,fx=60,fh=72;const fg=g.createLinearGradient(fx,0,fx+fw,0);['#ef4444','#f97316','#facc15','#22c55e','#3b82f6','#a855f7'].forEach((c2,i,a)=>fg.addColorStop(i/(a.length-1),c2));
@@ -21079,6 +21079,23 @@ hzOpen=function(k){if(k==='yaz')return izLib2();k==='kapali'?oyunAc(KV_URL,'🔤
 vmHece=function(){oyunAc(HP_GAME_URL,'🧩 Hece oyunu')};vmKapali=function(){oyunAc(KV_URL+'#v','🔤 Kapalı hece')};
 hpOyun=function(w,who){oyunAc(`${HP_GAME_URL}#${w}${who==='veli'?'v':'m'}1.${encodeURIComponent(hpLetter(w))}`,'🧩 Hece oyunu')};
 (function(){const s=document.createElement('style');s.textContent=`#oyn{position:fixed;inset:0;z-index:2147483000;background:#f5f3ff;display:flex;flex-direction:column}#oyn iframe{flex:1;border:0;width:100%;min-height:0}.oynb{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#fff;box-shadow:0 2px 8px #0002}.oynb b{flex:1;text-align:center;font-size:clamp(16px,2.2vw,22px);color:#1e293b}.oynb button{border:0;border-radius:16px;padding:12px 20px;font-size:clamp(17px,2.2vw,22px);font-weight:900;background:#4f46e5;color:#fff;cursor:pointer;font-family:inherit}.oynb .x{background:#e2e8f0;color:#1e293b;padding:12px 18px}`;document.head.appendChild(s)})();
+
+/* ===== v34 · KAPALI HECE HAFTALIK PAKETİN İÇİNDE (5.–8. hafta: dersin 4 sayfası + geçen ayın heceleri) ===== */
+KV_AD[5]='Geçen ayın heceleri · ölçüm';
+let KV_TEK=false;
+/* tekrar: w-4. dersin, o paketin önceki kapalı hece sayfalarında sorulmamış heceleri önce gelir */
+function kvTekrar(d,who){const D=kvData(d,who),L=D.L,u=new Set([...D.p1,...D.p3]),r=hpRng(d*71+(who==='veli'?9:2)),own=hpShuf(kvBook(d).k.filter(x=>x.includes(L)),r),eski=hpShuf([].concat(...[...Array(4)].map((_,i)=>kvBook(i+1).k)).filter(x=>!x.includes(L)),r);
+ const o=[];const ek=(a,n)=>a.forEach(x=>{if(o.length<n&&!o.includes(x))o.push(x)});ek(own.filter(x=>!u.has(x)),13);ek(own,13);ek(eski.filter(x=>!u.has(x)),20);ek(eski,20);return hpShuf(o,r)}
+const _kvData45=kvData;kvData=function(d,who){const D=_kvData45(d,who);return KV_TEK?Object.assign({},D,{p3:KV_TEK}):D};
+const _kvFrame45=kvFrame;kvFrame=function(d,p,alt){return KV_TEK?hpFrame('#0f766e',`🧩 KAPALI HECE · tekrar · “${k2Up(KZ2_L[d-1])} ${KZ2_L[d-1]}”`,'Geçen ayın heceleri',alt):_kvFrame45(d,p,alt)};
+const _kvPage45=kvPage;kvPage=function(d,who,p){if(p!==5)return _kvPage45(d,who,p);const t=kvTekrar(d,who);KV_TEK=t;try{return _kvPage45(d,who,3)}finally{KV_TEK=false}};
+function kvEkle(D,w){['mete','veli'].forEach(who=>{const a=D[who];if(!a||a.some(x=>x.k==='kv'))return;let at=-1;a.forEach((x,i)=>{if(x.s==='oku')at=i});const d=hpDers(w);
+ const it=[[d-4,5],[d,1],[d,2],[d,3],[d,4]].map(([q,p])=>({s:'oku',k:'kv',a:`${q}:${who}:${p}`,n:`Kapalı hece · ${KV_AD[p]}`,on:true}));if(who==='veli'&&w===5)it.unshift({s:'oku',k:'kvr',a:'veli:5:8',n:'Kapalı hece · nasıl çalışılır?',on:true});a.splice(at+1,0,...it)});D.v34=1;return D}
+const _hpDefault45=hpDefault;hpDefault=function(w){const D=_hpDefault45(w);return w>=5&&w<=8?kvEkle(D,w):D};
+const _hpGet45=hpGet;hpGet=function(w){const P=_hpGet45(w);if(w>=5&&w<=8&&!P.v34)kvEkle(P,w);return P};
+const _hpRender45=hpRender;hpRender=async function(it){if(it.k!=='kvr')return _hpRender45(it);await izFont();const [who,a,b]=it.a.split(':');return kvRehber(who,+a,+b)};
+/* QR: kapalı hece sayfası kendi oyununa gider; öbür sayfaların eski kodları hiç değişmez */
+hpQrCodes=function(w,who){const P=hpGet(w),L=encodeURIComponent(hpLetter(w)),k=who==='veli'?'v':'m';let n=0;const o=who==='veli'?[`${w}${k}${++n}.${L}`]:[];P[who].filter(x=>x.on).forEach(x=>{if(x.k==='kv'){const [d,q,p]=x.a.split(':');o.push(`${KV_URL}#${d}${q[0]}${p}`)}else if(x.k==='kvr')o.push(KV_URL+'#v');else o.push(`${w}${k}${++n}.${L}`)});return o};
 
 (function boot() {
   const q = new URLSearchParams(location.search);
