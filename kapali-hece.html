@@ -30,8 +30,9 @@ button{font-family:inherit;cursor:pointer;border:0}
 .hz{font-family:"Andika",sans-serif;font-size:30px;display:inline-block;background:#fef3c7;border-radius:12px;padding:2px 14px;margin:4px}
 .dg{display:grid;grid-template-columns:auto repeat(4,1fr);gap:6px;align-items:center;margin-top:8px;font-weight:800}.dg button{border-radius:12px;height:46px;background:#f0fdfa;font-weight:800;font-size:15px}.dg button.ok{background:#bbf7d0}.dg button.cur{outline:3px solid #0f766e}
 .tb button{border-radius:12px;padding:9px 14px;font-weight:800;background:#f1f5f9;margin:3px}.tb button.on{background:#0f766e;color:#fff}
-</style></head><body>
-<div id="top"><button class="ib" onclick="menu()" aria-label="Ders seç">☰</button><button class="ib" onclick="go(-1)" aria-label="Önceki">◀</button><div id="pg"><b id="t1"></b><small id="t2"></small></div><button class="ib" onclick="go(1)" aria-label="Sonraki">▶</button></div>
+.ic .ev{display:none}
+</style><script>if(window.self!==window.top&&(()=>{try{return !!parent.document.getElementById('oyn')}catch(e){return false}})())document.documentElement.classList.add('ic')</script></head><body>
+<div id="top"><button class="ib ev" onclick="location.href='./'" aria-label="Ana ekran">🏠</button><button class="ib" onclick="menu()" aria-label="Ders seç">☰</button><button class="ib" onclick="go(-1)" aria-label="Önceki">◀</button><div id="pg"><b id="t1"></b><small id="t2"></small></div><button class="ib" onclick="go(1)" aria-label="Sonraki">▶</button></div>
 <div id="bar"><i></i></div><div id="stage"></div><div id="bot"></div><div id="site">baris-ogretmen.github.io/site-1</div>
 <div class="ov" id="win"><div class="card" id="wc"></div></div><div class="ov" id="mn"><div class="card" id="mc"></div></div>
 <script>

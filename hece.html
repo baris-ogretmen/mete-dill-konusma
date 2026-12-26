@@ -42,8 +42,11 @@ html,body{margin:0;height:100%;background:linear-gradient(160deg,#f5f3ff,#ecfeff
 .grid button.cur{outline:4px solid var(--a)}.grid button.ok::after{content:"✓";position:absolute;right:5px;top:2px;font-size:13px;color:var(--ok)}
 .grid small{display:block;font-size:10px;color:var(--mut);font-weight:700}
 .lvl{display:flex;gap:8px;justify-content:center;margin-top:12px}.lvl button{border:0;border-radius:12px;padding:8px 12px;background:#f1f5f9;font-weight:800;cursor:pointer}.lvl button.on{background:#dcfce7}
-</style></head><body>
-<div id="top"><button class="ib" onclick="openMenu()" aria-label="Sayfa seç">☰</button><button class="ib" onclick="step(-1)" aria-label="Önceki sayfa">◀</button>
+/* v2: uygulama içinde açılınca 🏠 gizli (üstte Geri var); kısa ekranda yazılar üst üste binmez */
+.ic .ev{display:none}body{display:flex;flex-direction:column}#top,#ptitle,#dots,#site,#bot{flex:none}#stage{flex:1;height:auto;min-height:0;gap:1.6vh}#emo:empty,#model:empty{display:none}#site,#bot{position:static}#bot{padding:6px 10px 10px}#emo{font-size:clamp(34px,12vh,120px)}#model{font-size:clamp(28px,8vh,80px)}#slots,#tray{min-height:0}.slot,.tile{height:min(clamp(54px,18vh,175px),22vw);min-width:min(clamp(64px,18vh,170px),20vw)}.tile{font-size:min(clamp(38px,12.5vh,120px),13vw)}
+@media (max-height:560px){#top{padding:4px 12px}.ib{height:42px;min-width:44px;font-size:18px}#pg small{font-size:12px}#pgn{font-size:20px!important}#ptitle{display:none}#site{display:none}#bot button{padding:7px 14px;font-size:15px}}
+</style><script>if(window.self!==window.top&&(()=>{try{return !!parent.document.getElementById('oyn')}catch(e){return false}})())document.documentElement.classList.add('ic')</script></head><body>
+<div id="top"><button class="ib ev" onclick="location.href='./'" aria-label="Ana ekran">🏠</button><button class="ib" onclick="openMenu()" aria-label="Sayfa seç">☰</button><button class="ib" onclick="step(-1)" aria-label="Önceki sayfa">◀</button>
 <div id="pg"><b id="pgn">Sayfa 1</b><small id="pgs"></small></div><button class="ib" onclick="step(1)" aria-label="Sonraki sayfa">▶</button></div>
 <div id="ptitle" style="text-align:center;color:#94a3b8;font-weight:700;font-size:14px;margin:-4px 0 6px"></div><div id="dots"></div>
 <div id="stage"><div id="ins"></div><div id="emo"></div><div id="model"></div><div id="slots"></div><div id="tray"></div></div>
