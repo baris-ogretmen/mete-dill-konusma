@@ -7792,11 +7792,14 @@ function worksSummary(list) {
 }
 
 /* ================== v5: SÜRÜM BİLGİSİ ================== */
-const APP_VER = "35.0",
+const APP_VER = "36.0",
   APP_DATE = "26 Aralık 2026",
-  APP_LINES = 21097,
-  APP_KB = 1505;
+  APP_LINES = 21130,
+  APP_KB = 1515;
 const CHANGELOG = [
+  ["36.0","26 Aralık 2026","Hece Adaları oyunu Ders sekmesine ve çocuğun Oyunlar ekranına da eklendi"],
+  ["35.0","26 Aralık 2026","Kıvıl · Hece Adaları: 21 ada, 7 durak, köpek arkadaşlı 3B oyun; ana sayfada ve veli ekranında"],
+  ["34.0","26 Aralık 2026","2. ay paketinde kapalı hece sayfaları ve geçen ayın heceleri tekrarı"],
   ["33.0","26 Aralık 2026","Hece oyunları: ekran kendiliğinden geçmez; Önceki / İleri, Dinle, Yavaş, Tekrar birleştir, 3 kez söyle yıldızları; resim yalnız istenince görünür"],
   ["32.0","26 Aralık 2026","Hece oyunları artık uygulamanın içinde açılıyor (yeni sekme yok), üstte Geri ve ✕ düğmesi; tahtada yazıların üst üste binmesi düzeltildi"],
   ["31.0","26 Aralık 2026","Ana sayfanın en üstünde üç büyük düğme: Hece birleştir, Kapalı hece, Üzerinden geç yaz"],
@@ -21104,6 +21107,12 @@ oyunAc=function(url,ad){oyunKapat();const e=document.createElement('div');e.id='
 function haAc(veli){oyunAc(HA_URL+(veli?'#v':''),'🏝️ Hece Adaları')}
 const _vAna46=vAna;vAna=function(){return `<section class="card hacard"><button onclick="haAc()"><span>🏝️</span><div><b>Kıvıl · Hece Adaları</b><small>Köpeğinle köprü kur, koş, kodla, say, satranç oyna, oku, boya</small></div><i>▶ OYNA</i></button></section>`+_vAna46()};
 (function(){const s=document.createElement('style');s.textContent=`.hacard{padding:12px!important}.hacard button{width:100%;border:0;border-radius:22px;padding:14px 18px;color:#fff;display:flex;align-items:center;gap:14px;cursor:pointer;text-align:left;font-family:inherit;background:linear-gradient(110deg,#0284c7,#22d3ee 55%,#4ade80);box-shadow:0 6px 0 #0369a1}.hacard span{font-size:clamp(40px,7vw,64px);line-height:1}.hacard div{flex:1}.hacard b{display:block;font-size:clamp(19px,3vw,30px);line-height:1.1}.hacard small{font-weight:700;font-size:clamp(12px,1.7vw,16px)}.hacard i{font-style:normal;font-weight:900;background:#fbbf24;color:#5a2a06;border-radius:99px;padding:10px 16px;white-space:nowrap;font-size:clamp(14px,2vw,20px)}@media(max-width:520px){.hacard i{display:none}}`;document.head.appendChild(s)})();
+
+/* ===== v36 · Hece Adaları: Ders sekmesinde ve çocuğun Oyunlar ekranında da en üstte ===== */
+const haBant=v=>`<div class="hacard hak"><button onclick="haAc(${v?1:''})"><span>🏝️</span><div><b>Kıvıl · Hece Adaları</b><small>Köpeğinle köprü kur, koş, kodla, say, oku, boya</small></div><i>▶ OYNA</i></button></div>`;
+const _vDers47=vDers;vDers=function(){return haBant()+_vDers47()};
+const _kid47=kid;kid=function(inner){_kid47(inner);try{if(!child||!(child.act==null||child.act==='sub'))return;const b=document.querySelector('.kbar');if(!b||document.querySelector('.hak'))return;b.insertAdjacentHTML('afterend',haBant(vmRole()))}catch(e){}};
+(function(){const s=document.createElement('style');s.textContent='.hak{padding:0 0 12px!important}.kid .hak{width:calc(100% - 24px);max-width:1080px;margin:0 auto;flex:none}';document.head.appendChild(s)})();
 
 (function boot() {
   const q = new URLSearchParams(location.search);
