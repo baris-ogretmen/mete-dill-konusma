@@ -7792,7 +7792,7 @@ function worksSummary(list) {
 }
 
 /* ================== v5: SÜRÜM BİLGİSİ ================== */
-const APP_VER = "34.0",
+const APP_VER = "35.0",
   APP_DATE = "26 Aralık 2026",
   APP_LINES = 21097,
   APP_KB = 1505;
@@ -20761,6 +20761,7 @@ function vmRender() {
   $("#app").innerHTML = `<div class="vm">
  <header class="vmhd">${avatarHTML(64)}<div><h1>${adn} Öğrenme Köşesi</h1><p>${esc(st.teacher || "Barış Öğretmen")} · Dil, Konuşma ve Okuma Programı</p><span class="vmnext">📅 Sıradaki ders: <b>${esc(vmNext())}</b></span></div></header>
  <section class="vmsec"><h2>🎮 ${adn} köşesi</h2><div class="vmkid">
+  <button class="k1" style="grid-column:1/-1;background:linear-gradient(110deg,#0284c7,#22d3ee 55%,#4ade80)" onclick="haAc(1)"><span>🏝️</span><b>Kıvıl · Hece Adaları</b></button>
   <button class="k1" onclick="vmKid(()=>byMenu())"><span>🎨</span><b>Boyama</b></button>
   <button class="k2" onclick="vmKid()"><span>🎮</span><b>Oyunlar</b></button>
   <button class="k3" onclick="vmKid(()=>kGo('bs_kelime'))"><span>📕</span><b>Okuyalım</b></button>
@@ -21096,6 +21097,13 @@ const _hpGet45=hpGet;hpGet=function(w){const P=_hpGet45(w);if(w>=5&&w<=8&&!P.v34
 const _hpRender45=hpRender;hpRender=async function(it){if(it.k!=='kvr')return _hpRender45(it);await izFont();const [who,a,b]=it.a.split(':');return kvRehber(who,+a,+b)};
 /* QR: kapalı hece sayfası kendi oyununa gider; öbür sayfaların eski kodları hiç değişmez */
 hpQrCodes=function(w,who){const P=hpGet(w),L=encodeURIComponent(hpLetter(w)),k=who==='veli'?'v':'m';let n=0;const o=who==='veli'?[`${w}${k}${++n}.${L}`]:[];P[who].filter(x=>x.on).forEach(x=>{if(x.k==='kv'){const [d,q,p]=x.a.split(':');o.push(`${KV_URL}#${d}${q[0]}${p}`)}else if(x.k==='kvr')o.push(KV_URL+'#v');else o.push(`${w}${k}${++n}.${L}`)});return o};
+
+/* ===== v35 · KIVIL · HECE ADALARI: bütün çalışmaların 3B oyunu, uygulamanın içinde açılır ===== */
+const HA_URL='https://baris-ogretmen.github.io/mete-dill-konusma/hece-adalari.html';
+oyunAc=function(url,ad){oyunKapat();const e=document.createElement('div');e.id='oyn';e.innerHTML=`<div class="oynb"><button onclick="oyunKapat()">⬅ Geri</button><b>${ad}</b><button class="x" onclick="oyunKapat()" aria-label="Kapat">✕</button></div><iframe src="${url.replace(/(#|$)/,'?v='+APP_VER+'$1')}" title="${ad}" allow="autoplay;fullscreen;microphone;clipboard-write"></iframe>`;document.body.appendChild(e)};
+function haAc(veli){oyunAc(HA_URL+(veli?'#v':''),'🏝️ Hece Adaları')}
+const _vAna46=vAna;vAna=function(){return `<section class="card hacard"><button onclick="haAc()"><span>🏝️</span><div><b>Kıvıl · Hece Adaları</b><small>Köpeğinle köprü kur, koş, kodla, say, satranç oyna, oku, boya</small></div><i>▶ OYNA</i></button></section>`+_vAna46()};
+(function(){const s=document.createElement('style');s.textContent=`.hacard{padding:12px!important}.hacard button{width:100%;border:0;border-radius:22px;padding:14px 18px;color:#fff;display:flex;align-items:center;gap:14px;cursor:pointer;text-align:left;font-family:inherit;background:linear-gradient(110deg,#0284c7,#22d3ee 55%,#4ade80);box-shadow:0 6px 0 #0369a1}.hacard span{font-size:clamp(40px,7vw,64px);line-height:1}.hacard div{flex:1}.hacard b{display:block;font-size:clamp(19px,3vw,30px);line-height:1.1}.hacard small{font-weight:700;font-size:clamp(12px,1.7vw,16px)}.hacard i{font-style:normal;font-weight:900;background:#fbbf24;color:#5a2a06;border-radius:99px;padding:10px 16px;white-space:nowrap;font-size:clamp(14px,2vw,20px)}@media(max-width:520px){.hacard i{display:none}}`;document.head.appendChild(s)})();
 
 (function boot() {
   const q = new URLSearchParams(location.search);
